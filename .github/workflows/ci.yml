@@ -23,3 +23,4 @@ jobs:
       # Tokens up to date, contrast gate, typecheck, docs build.
       - run: npm run build
       - run: npm run mcp:smoke
+      - run: npm run build:plugin

@@ -22,6 +22,7 @@ before it writes UI and lint what it wrote.
   `Select` and `Checkbox`, `Combobox`, `Dialog`, `Tabs`, `Table`, `Badge` and
   `Alert`, `Toast`.
 - **An MCP server and a lint** for coding agents.
+- **A Figma plugin** that runs the same contrast gate on Figma Variables.
 - **A docs site** in English and Portuguese, built with the system itself, with
   a live example for every component.
 
@@ -109,6 +110,24 @@ controls where a component exists, `onClick` on a `div`, images without `alt`,
 source text rather than a syntax tree, so it works on TSX, JSX, HTML and CSS
 with no compiler, at the cost of missing patterns built across variables.
 
+## Figma plugin
+
+`figma-plugin/` runs the same contrast check inside Figma, on Figma Variables.
+Pick a variable collection and it checks every pair in every mode, following
+aliases across collections. Text with transparency is blended over its
+background before it is measured, and a translucent background is skipped
+with the reason, because its contrast depends on what sits behind it. The
+pairs default to S-System's own list and can be edited as JSON. A second
+button creates S-System's colours as a collection with Light and Dark modes,
+which is the starting point for a Figma library that matches the code.
+
+```sh
+npm run build:plugin
+```
+
+Then in Figma: Plugins → Development → Import plugin from manifest, and pick
+`figma-plugin/manifest.json`. The plugin has no network access.
+
 ## How it is checked
 
 - `npm run build` stops if any of the 30 documented colour pairs falls below
@@ -129,6 +148,7 @@ npm test             # vitest
 npm run build        # tokens check, contrast gate, typecheck, docs build
 npm run build:lib    # the package: dist/lib and dist/types
 npm run mcp:smoke    # build the MCP server and call every tool
+npm run build:plugin # typecheck and build the Figma plugin
 npm run tokens       # regenerate CSS, TS and the gate config from tokens/tokens.json
 ```
 
@@ -139,6 +159,7 @@ npm run tokens       # regenerate CSS, TS and the gate config from tokens/tokens
 | `src/meta/` | Component metadata shared by the docs and the MCP server |
 | `mcp/` | The MCP server, the lint and the guidelines |
 | `docs/` | The docs site and its examples |
+| `figma-plugin/` | The Figma plugin |
 
 ## Built on
 

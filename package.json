@@ -34,6 +34,7 @@
     "build:mcp": "esbuild mcp/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/mcp/server.js --banner:js=\"import { createRequire as __ssCreateRequire } from 'node:module'; const require = __ssCreateRequire(import.meta.url);\"",
     "mcp": "node dist/mcp/server.js",
     "mcp:smoke": "npm run build:mcp && node scripts/mcp-smoke.mjs",
+    "build:plugin": "tsc -p figma-plugin && node figma-plugin/build.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "gate": "contrast-gate contrast.config.json --quiet",
@@ -51,6 +52,7 @@
     "@kaykesiquara/react-keyboard-primitives": "github:KaykeSiquara/react-keyboard-primitives"
   },
   "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
     "@kaykesiquara/contrast-gate": "github:KaykeSiquara/contrast-gate",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@testing-library/jest-dom": "^6.9.1",

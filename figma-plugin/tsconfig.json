@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["@figma/plugin-typings"],
+    "lib": ["ES2022", "DOM"],
+    "noEmit": true
+  },
+  "include": ["src", "../src/tokens", "../tokens/pairs.json"],
+  "exclude": ["src/**/*.test.ts"]
+}

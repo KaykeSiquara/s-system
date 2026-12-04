@@ -23,6 +23,7 @@ lint no que escreveu.
   `Select` e `Checkbox`, `Combobox`, `Dialog`, `Tabs`, `Table`, `Badge` e
   `Alert`, `Toast`.
 - **Um servidor MCP e um lint** para agentes de código.
+- **Um plugin de Figma** que roda o mesmo gate de contraste nas Figma Variables.
 - **Um site de documentação** em inglês e português, feito com o próprio
   sistema, com um exemplo funcionando para cada componente.
 
@@ -113,6 +114,24 @@ o texto do código, não uma árvore sintática, então funciona em TSX, JSX, HT
 CSS sem compilador. O preço é deixar passar padrões montados em várias
 variáveis.
 
+## Plugin de Figma
+
+O `figma-plugin/` roda a mesma checagem de contraste dentro do Figma, nas
+Figma Variables. Escolha uma coleção de variáveis e ele verifica cada par em
+cada modo, seguindo aliases entre coleções. Texto com transparência é
+misturado ao fundo antes de ser medido, e um fundo translúcido é pulado com o
+motivo, porque o contraste dele depende do que está atrás. Os pares começam
+com a lista do próprio S-System e podem ser editados em JSON. Um segundo botão
+cria as cores do S-System como uma coleção com modos Light e Dark, o ponto de
+partida para uma biblioteca no Figma igual ao código.
+
+```sh
+npm run build:plugin
+```
+
+Depois, no Figma: Plugins → Development → Import plugin from manifest, e
+escolha `figma-plugin/manifest.json`. O plugin não tem acesso à rede.
+
 ## Como é verificado
 
 - O `npm run build` para se qualquer um dos 30 pares de cor documentados ficar
@@ -134,6 +153,7 @@ npm test             # vitest
 npm run build        # checagem dos tokens, gate de contraste, typecheck, build da documentação
 npm run build:lib    # o pacote: dist/lib e dist/types
 npm run mcp:smoke    # compila o servidor MCP e chama cada ferramenta
+npm run build:plugin # typecheck e build do plugin de Figma
 npm run tokens       # regera CSS, TS e a config do gate a partir de tokens/tokens.json
 ```
 
@@ -144,6 +164,7 @@ npm run tokens       # regera CSS, TS e a config do gate a partir de tokens/toke
 | `src/meta/` | Metadados dos componentes, usados pela documentação e pelo servidor MCP |
 | `mcp/` | O servidor MCP, o lint e as diretrizes |
 | `docs/` | O site de documentação e os exemplos |
+| `figma-plugin/` | O plugin de Figma |
 
 ## Feito sobre
 
