@@ -1,0 +1,110 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import axe from "axe-core";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { App } from "./app/App";
+import { LANGS, type L } from "./app/i18n";
+import { href } from "./app/router";
+import { aiDocs } from "./pages/aiDocs";
+import { baseDocs } from "./pages/baseDocs";
+import { pages } from "./pages/registry";
+import pairs from "../tokens/pairs.json";
+
+function go(slug: string) {
+  act(() => {
+    window.location.hash = href(slug);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+  window.location.hash = "";
+});
+afterEach(() => {
+  document.documentElement.removeAttribute("data-ss-theme");
+});
+
+describe.each(LANGS)("every page in %s", (lang) => {
+  it.each(pages.map((p) => [p.slug || "introduction", p] as const))("%s has its title as h1 and no axe violations", async (_name, page) => {
+    window.location.hash = href(page.slug);
+    const { container } = render(<App initialLang={lang} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(page.title[lang]);
+    expect(document.documentElement.lang).toBe(lang === "pt" ? "pt-BR" : "en");
+    const result = await axe.run(container, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes[0]?.target})`)).toEqual([]);
+  });
+});
+
+describe("translation", () => {
+  /** Walks a value and collects every { en, pt } pair inside it. */
+  function collect(value: unknown, found: L[] = []): L[] {
+    if (!value || typeof value !== "object") return found;
+    const record = value as Record<string, unknown>;
+    if (typeof record.en === "string" && typeof record.pt === "string") {
+      found.push(record as unknown as L);
+      return found;
+    }
+    for (const child of Object.values(record)) if (typeof child === "object") collect(child, found);
+    return found;
+  }
+
+  it("has no empty or untranslated prose in the component docs", () => {
+    const strings = collect([...aiDocs, ...baseDocs]).filter((s) => s.en.includes(" "));
+    expect(strings.length).toBeGreaterThan(100);
+    const problems = strings.filter((s) => !s.en.trim() || !s.pt.trim() || s.en === s.pt);
+    expect(problems.map((s) => s.en)).toEqual([]);
+  });
+
+  it("switches language and remembers it", async () => {
+    render(<App initialLang="en" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Introduction");
+    await userEvent.click(screen.getByRole("button", { name: "Português" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Introdução");
+    expect(window.localStorage.getItem("ss-docs-lang")).toBe("pt");
+    expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("lang", "en");
+  });
+});
+
+describe("navigation", () => {
+  it("marks the current page and moves focus to the new heading", () => {
+    render(<App initialLang="en" />);
+    go("dialog");
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent("Dialog");
+    expect(heading).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Dialog" })).toHaveAttribute("aria-current", "page");
+    expect(document.title).toBe("Dialog · S-System");
+  });
+
+  it("does not steal focus on the first load", () => {
+    window.location.hash = href("table");
+    render(<App initialLang="en" />);
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveFocus();
+  });
+
+  it("shows a way back from an unknown page", () => {
+    window.location.hash = href("nope");
+    render(<App initialLang="en" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Page not found");
+    expect(screen.getByRole("link", { name: "Go to the introduction" })).toBeInTheDocument();
+  });
+
+  it("sets the theme on <html> so portalled dialogs follow it", async () => {
+    render(<App initialLang="en" />);
+    await userEvent.click(screen.getByRole("button", { name: "Dark theme" }));
+    expect(document.documentElement.dataset.ssTheme).toBe("dark");
+  });
+});
+
+describe("color page", () => {
+  it("lists every documented pair as passing in both themes", () => {
+    window.location.hash = href("color");
+    render(<App initialLang="en" />);
+    expect(screen.queryAllByText("Fail")).toHaveLength(0);
+    expect(screen.getAllByText("Pass")).toHaveLength(pairs.length * 2);
+  });
+});

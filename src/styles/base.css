@@ -1,0 +1,35 @@
+@layer ss.base {
+  .ss-root,
+  :where([data-ss-root]) {
+    font-family: var(--ss-font-family-sans);
+    font-size: var(--ss-font-size-md);
+    line-height: 1.5;
+    color: var(--ss-text);
+    background: var(--ss-bg);
+  }
+
+  .ss-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  :where(.ss-button, .ss-stream__pause):focus-visible {
+    outline: 2px solid var(--ss-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="ss-"], [class*=" ss-"]) {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

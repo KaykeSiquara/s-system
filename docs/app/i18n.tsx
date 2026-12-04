@@ -1,0 +1,73 @@
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "en" | "pt";
+export const LANGS: readonly Lang[] = ["en", "pt"];
+
+/** A string in every language the docs ship. The type makes a missing translation a compile error. */
+export type L = { readonly en: string; readonly pt: string };
+
+const STORAGE_KEY = "ss-docs-lang";
+
+function initialLang(): Lang {
+  if (typeof window === "undefined") return "en";
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === "en" || saved === "pt") return saved;
+  return window.navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+}
+
+interface LangContextValue {
+  readonly lang: Lang;
+  readonly setLang: (lang: Lang) => void;
+  readonly t: (text: L) => string;
+}
+
+const LangContext = createContext<LangContextValue | null>(null);
+
+export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => initial ?? initialLang());
+  const setLang = useCallback((next: Lang) => {
+    setLangState(next);
+    window.localStorage.setItem(STORAGE_KEY, next);
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  }, [lang]);
+  const t = useCallback((text: L) => text[lang], [lang]);
+  return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
+}
+
+export function useLang(): LangContextValue {
+  const value = useContext(LangContext);
+  if (!value) throw new Error("useLang must be used inside <LangProvider>");
+  return value;
+}
+
+/** Interface strings of the docs site itself. */
+export const ui = {
+  skip: { en: "Skip to content", pt: "Pular para o conteúdo" },
+  tagline: { en: "A design system for AI interfaces", pt: "Um design system para interfaces com IA" },
+  navLabel: { en: "Documentation", pt: "Documentação" },
+  menu: { en: "Menu", pt: "Menu" },
+  darkTheme: { en: "Dark theme", pt: "Tema escuro" },
+  otherLang: { en: "Português", pt: "English" },
+  groupFoundations: { en: "Foundations", pt: "Fundamentos" },
+  groupAi: { en: "AI components", pt: "Componentes de IA" },
+  groupComponents: { en: "Base components", pt: "Componentes base" },
+  example: { en: "Example", pt: "Exemplo" },
+  showCode: { en: "Show code", pt: "Ver código" },
+  props: { en: "Props", pt: "Propriedades" },
+  prop: { en: "Prop", pt: "Propriedade" },
+  type: { en: "Type", pt: "Tipo" },
+  default: { en: "Default", pt: "Padrão" },
+  description: { en: "Description", pt: "Descrição" },
+  keyboard: { en: "Keyboard", pt: "Teclado" },
+  key: { en: "Key", pt: "Tecla" },
+  action: { en: "What happens", pt: "O que acontece" },
+  decisions: { en: "Decisions", pt: "Decisões" },
+  exampleNote: {
+    en: "Examples use English labels. Every component takes a labels prop for other languages.",
+    pt: "Os exemplos usam rótulos em inglês. Todo componente aceita a propriedade labels para outros idiomas.",
+  },
+  notFound: { en: "Page not found", pt: "Página não encontrada" },
+  backHome: { en: "Go to the introduction", pt: "Ir para a introdução" },
+} satisfies Record<string, L>;
