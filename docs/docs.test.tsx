@@ -5,8 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "./app/App";
 import { LANGS, type L } from "./app/i18n";
 import { href } from "./app/router";
-import { aiDocs } from "./pages/aiDocs";
-import { baseDocs } from "./pages/baseDocs";
+import { componentMeta } from "../src/meta";
 import { pages } from "./pages/registry";
 import pairs from "../tokens/pairs.json";
 
@@ -53,7 +52,7 @@ describe("translation", () => {
   }
 
   it("has no empty or untranslated prose in the component docs", () => {
-    const strings = collect([...aiDocs, ...baseDocs]).filter((s) => s.en.includes(" "));
+    const strings = collect(componentMeta).filter((s) => s.en.includes(" "));
     expect(strings.length).toBeGreaterThan(100);
     const problems = strings.filter((s) => !s.en.trim() || !s.pt.trim() || s.en === s.pt);
     expect(problems.map((s) => s.en)).toEqual([]);

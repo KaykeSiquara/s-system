@@ -4,7 +4,8 @@ export type Lang = "en" | "pt";
 export const LANGS: readonly Lang[] = ["en", "pt"];
 
 /** A string in every language the docs ship. The type makes a missing translation a compile error. */
-export type L = { readonly en: string; readonly pt: string };
+import type { L } from "../../src/meta/types";
+export type { L };
 
 const STORAGE_KEY = "ss-docs-lang";
 

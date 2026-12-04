@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Siquara-System: a design system for AI interfaces. OKLCH tokens, accessible streaming, agent and approval components, and an MCP server for coding agents.",
   "license": "MIT",
-  "author": "Kayke Siquara Mendonça",
+  "author": "Kayke Siquara MendonÃ§a",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -22,13 +22,18 @@
   "files": [
     "dist/lib",
     "dist/types",
+    "dist/mcp",
+    "docs/examples",
     "tokens",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "prepare": "npm run build:lib",
+    "prepare": "npm run build:lib && npm run build:mcp",
     "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json",
+    "build:mcp": "esbuild mcp/main.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/mcp/server.js --banner:js=\"import { createRequire as __ssCreateRequire } from 'node:module'; const require = __ssCreateRequire(import.meta.url);\"",
+    "mcp": "node dist/mcp/server.js",
+    "mcp:smoke": "npm run build:mcp && node scripts/mcp-smoke.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "gate": "contrast-gate contrast.config.json --quiet",
@@ -47,6 +52,7 @@
   },
   "devDependencies": {
     "@kaykesiquara/contrast-gate": "github:KaykeSiquara/contrast-gate",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
@@ -55,12 +61,14 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.25.12",
     "jsdom": "^25.0.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "typescript": "~5.7",
     "vite": "^6.4.3",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=20"
@@ -69,5 +77,8 @@
     "github:KaykeSiquara/contrast-gate#e1850abaaba5419d759a9a8e7c752b11335057d2": true,
     "github:KaykeSiquara/react-keyboard-primitives#f41f8c10fe72e4d5a90bc4cce15a3c7e0aa6f42d": true,
     "esbuild@0.25.12": true
+  },
+  "bin": {
+    "s-system-mcp": "./dist/mcp/server.js"
   }
 }

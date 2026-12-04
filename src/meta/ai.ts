@@ -1,16 +1,4 @@
-import type { ComponentDoc } from "../app/blocks";
-import AgentPlanSteps from "../examples/AgentPlanSteps";
-import agentPlanCode from "../examples/AgentPlanSteps.tsx?raw";
-import ApprovalFlow from "../examples/ApprovalFlow";
-import approvalCode from "../examples/ApprovalFlow.tsx?raw";
-import CitationSources from "../examples/CitationSources";
-import citationCode from "../examples/CitationSources.tsx?raw";
-import ConfidenceLevels from "../examples/ConfidenceLevels";
-import confidenceCode from "../examples/ConfidenceLevels.tsx?raw";
-import StreamingAnnouncements from "../examples/StreamingAnnouncements";
-import streamingCode from "../examples/StreamingAnnouncements.tsx?raw";
-import ToolCalls from "../examples/ToolCalls";
-import toolCallsCode from "../examples/ToolCalls.tsx?raw";
+import type { ComponentMeta } from "./types";
 
 const labelsProp = (what: string) => ({
   name: "labels",
@@ -21,7 +9,7 @@ const labelsProp = (what: string) => ({
   },
 });
 
-export const aiDocs: ComponentDoc[] = [
+export const aiMeta: readonly ComponentMeta[] = [
   {
     slug: "streaming-response",
     group: "ai",
@@ -33,8 +21,7 @@ export const aiDocs: ComponentDoc[] = [
     examples: [
       {
         title: { en: "Streaming, stopping and failing", pt: "Streaming, interrupção e falha" },
-        Component: StreamingAnnouncements,
-        code: streamingCode,
+        file: "StreamingAnnouncements",
       },
     ],
     decisions: [
@@ -97,7 +84,7 @@ export const aiDocs: ComponentDoc[] = [
       en: "How far to trust one value the model produced, and why.",
       pt: "Quanto confiar num valor que o modelo produziu, e por quê.",
     },
-    examples: [{ title: { en: "Three levels", pt: "Três níveis" }, Component: ConfidenceLevels, code: confidenceCode }],
+    examples: [{ title: { en: "Three levels", pt: "Três níveis" }, file: "ConfidenceLevels" }],
     decisions: [
       {
         title: { en: "Three ways to read the level", pt: "Três formas de ler o nível" },
@@ -128,7 +115,7 @@ export const aiDocs: ComponentDoc[] = [
       en: "Links a claim to the exact passage it came from, so a person can check the model instead of trusting it.",
       pt: "Liga uma afirmação ao trecho exato de onde ela veio, para a pessoa conferir o modelo em vez de só confiar nele.",
     },
-    examples: [{ title: { en: "Claims and their sources", pt: "Afirmações e suas fontes" }, Component: CitationSources, code: citationCode }],
+    examples: [{ title: { en: "Claims and their sources", pt: "Afirmações e suas fontes" }, file: "CitationSources" }],
     decisions: [
       {
         title: { en: "A real link", pt: "Um link de verdade" },
@@ -159,7 +146,7 @@ export const aiDocs: ComponentDoc[] = [
       en: "One action an agent took: what it did in plain words, and the raw call for when someone needs to check it.",
       pt: "Uma ação que o agente tomou: o que ele fez, em palavras simples, e a chamada técnica para quando alguém precisar conferir.",
     },
-    examples: [{ title: { en: "Done, running and failed", pt: "Concluída, em andamento e com falha" }, Component: ToolCalls, code: toolCallsCode }],
+    examples: [{ title: { en: "Done, running and failed", pt: "Concluída, em andamento e com falha" }, file: "ToolCalls" }],
     decisions: [
       {
         title: { en: "Words first, JSON behind a click", pt: "Palavras primeiro, JSON atrás de um clique" },
@@ -193,7 +180,7 @@ export const aiDocs: ComponentDoc[] = [
       en: "The plan an agent is following. The person sees where it is, what it did and what it is waiting on, which is what makes it possible to step in before a wrong step, not after.",
       pt: "O plano que o agente está seguindo. A pessoa vê onde ele está, o que já fez e o que está esperando, e é isso que permite interferir antes de um passo errado, não depois.",
     },
-    examples: [{ title: { en: "Stepping through a plan", pt: "Avançando por um plano" }, Component: AgentPlanSteps, code: agentPlanCode }],
+    examples: [{ title: { en: "Stepping through a plan", pt: "Avançando por um plano" }, file: "AgentPlanSteps" }],
     decisions: [
       {
         title: { en: "aria-current marks the step", pt: "aria-current marca a etapa" },
@@ -227,7 +214,7 @@ export const aiDocs: ComponentDoc[] = [
       en: "An action the agent wants to take that a person has to accept first, with exactly what will change.",
       pt: "Uma ação que o agente quer tomar e que uma pessoa precisa aceitar antes, mostrando exatamente o que vai mudar.",
     },
-    examples: [{ title: { en: "Approve or reject with a reason", pt: "Aprovar ou recusar com motivo" }, Component: ApprovalFlow, code: approvalCode }],
+    examples: [{ title: { en: "Approve or reject with a reason", pt: "Aprovar ou recusar com motivo" }, file: "ApprovalFlow" }],
     decisions: [
       {
         title: { en: "Removed and added are spoken", pt: "Removido e adicionado são falados" },

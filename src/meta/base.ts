@@ -1,22 +1,6 @@
-import type { ComponentDoc } from "../app/blocks";
-import ButtonVariants from "../examples/ButtonVariants";
-import buttonCode from "../examples/ButtonVariants.tsx?raw";
-import ComboboxSupplier from "../examples/ComboboxSupplier";
-import comboboxCode from "../examples/ComboboxSupplier.tsx?raw";
-import DialogConfirm from "../examples/DialogConfirm";
-import dialogCode from "../examples/DialogConfirm.tsx?raw";
-import FeedbackTones from "../examples/FeedbackTones";
-import feedbackCode from "../examples/FeedbackTones.tsx?raw";
-import FieldForm from "../examples/FieldForm";
-import fieldCode from "../examples/FieldForm.tsx?raw";
-import TableQuotes from "../examples/TableQuotes";
-import tableCode from "../examples/TableQuotes.tsx?raw";
-import TabsQuote from "../examples/TabsQuote";
-import tabsCode from "../examples/TabsQuote.tsx?raw";
-import ToastActions from "../examples/ToastActions";
-import toastCode from "../examples/ToastActions.tsx?raw";
+import type { ComponentMeta } from "./types";
 
-export const baseDocs: ComponentDoc[] = [
+export const baseMeta: readonly ComponentMeta[] = [
   {
     slug: "button",
     group: "components",
@@ -25,7 +9,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "Starts an action. Four variants, three sizes and a loading state that keeps its place.",
       pt: "Inicia uma ação. Quatro variantes, três tamanhos e um estado de carregamento que não sai do lugar.",
     },
-    examples: [{ title: { en: "Variants, sizes and loading", pt: "Variantes, tamanhos e carregamento" }, Component: ButtonVariants, code: buttonCode }],
+    examples: [{ title: { en: "Variants, sizes and loading", pt: "Variantes, tamanhos e carregamento" }, file: "ButtonVariants" }],
     decisions: [
       {
         title: { en: "Loading is not disabled", pt: "Carregando não é desabilitado" },
@@ -61,7 +45,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "A label, optional help and error, and one control: TextInput, TextArea or Select. Checkbox has its own label.",
       pt: "Um rótulo, ajuda e erro opcionais, e um controle: TextInput, TextArea ou Select. O Checkbox tem rótulo próprio.",
     },
-    examples: [{ title: { en: "A purchase request", pt: "Um pedido de compra" }, Component: FieldForm, code: fieldCode }],
+    examples: [{ title: { en: "A purchase request", pt: "Um pedido de compra" }, file: "FieldForm" }],
     decisions: [
       {
         title: { en: "The wiring is not optional", pt: "A ligação não é opcional" },
@@ -100,7 +84,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "A text field with a filtered list of options. Focus never leaves the field.",
       pt: "Um campo de texto com uma lista de opções filtrada. O foco nunca sai do campo.",
     },
-    examples: [{ title: { en: "Choosing a supplier", pt: "Escolhendo um fornecedor" }, Component: ComboboxSupplier, code: comboboxCode }],
+    examples: [{ title: { en: "Choosing a supplier", pt: "Escolhendo um fornecedor" }, file: "ComboboxSupplier" }],
     decisions: [
       {
         title: { en: "aria-activedescendant", pt: "aria-activedescendant" },
@@ -131,7 +115,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "A modal for a decision that cannot wait. Focus is trapped inside and returns where it was.",
       pt: "Um modal para uma decisão que não pode esperar. O foco fica preso dentro e volta para onde estava.",
     },
-    examples: [{ title: { en: "Confirming a deletion", pt: "Confirmando uma exclusão" }, Component: DialogConfirm, code: dialogCode }],
+    examples: [{ title: { en: "Confirming a deletion", pt: "Confirmando uma exclusão" }, file: "DialogConfirm" }],
     decisions: [
       {
         title: { en: "Focus starts on the safe action", pt: "O foco começa na ação segura" },
@@ -177,7 +161,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "Views of the same thing, one at a time. One stop in the Tab order; arrows move between tabs.",
       pt: "Visões da mesma coisa, uma por vez. Uma parada na ordem do Tab; as setas trocam de aba.",
     },
-    examples: [{ title: { en: "A quote's details", pt: "Detalhes de um orçamento" }, Component: TabsQuote, code: tabsCode }],
+    examples: [{ title: { en: "A quote's details", pt: "Detalhes de um orçamento" }, file: "TabsQuote" }],
     decisions: [
       {
         title: { en: "Automatic activation", pt: "Ativação automática" },
@@ -214,7 +198,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "Dense data that stays readable from a sidebar to a full screen. It becomes cards when its container is narrow.",
       pt: "Dados densos que continuam legíveis de uma barra lateral até a tela cheia. Viram cartões quando o espaço em volta é estreito.",
     },
-    examples: [{ title: { en: "Comparing quotes", pt: "Comparando orçamentos" }, Component: TableQuotes, code: tableCode }],
+    examples: [{ title: { en: "Comparing quotes", pt: "Comparando orçamentos" }, file: "TableQuotes" }],
     decisions: [
       {
         title: { en: "A container query, not a media query", pt: "Container query, não media query" },
@@ -255,7 +239,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "A short status, and a message about the page. Every tone has a symbol and a word, never only a colour.",
       pt: "Um estado curto e uma mensagem sobre a página. Todo tom tem símbolo e palavra, nunca só cor.",
     },
-    examples: [{ title: { en: "Tones", pt: "Tons" }, Component: FeedbackTones, code: feedbackCode }],
+    examples: [{ title: { en: "Tones", pt: "Tons" }, file: "FeedbackTones" }],
     decisions: [
       {
         title: { en: "An alert is not live by default", pt: "Um alerta não é vivo por padrão" },
@@ -287,7 +271,7 @@ export const baseDocs: ComponentDoc[] = [
       en: "A short confirmation after an action, in the corner, announced politely.",
       pt: "Uma confirmação curta depois de uma ação, no canto, anunciada de forma educada.",
     },
-    examples: [{ title: { en: "Saved, undo and failure", pt: "Salvo, desfazer e falha" }, Component: ToastActions, code: toastCode }],
+    examples: [{ title: { en: "Saved, undo and failure", pt: "Salvo, desfazer e falha" }, file: "ToastActions" }],
     decisions: [
       {
         title: { en: "The live region exists before the message", pt: "A região viva existe antes da mensagem" },

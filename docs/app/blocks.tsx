@@ -1,5 +1,7 @@
-import { useId, type ComponentType, type ReactNode } from "react";
-import { ui, useLang, type L } from "./i18n";
+import { useId, type ReactNode } from "react";
+import type { ComponentMeta, ExampleMeta, KeyMeta, PropMeta } from "../../src/meta";
+import { getExample } from "./examples";
+import { ui, useLang } from "./i18n";
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId();
@@ -11,16 +13,10 @@ export function Section({ title, children }: { title: string; children: ReactNod
   );
 }
 
-export interface ExampleDef {
-  readonly title: L;
-  readonly Component: ComponentType;
-  /** The example file's own source, imported with ?raw, so code and demo never diverge. */
-  readonly code: string;
-}
-
-export function Example({ title, Component, code }: ExampleDef) {
+export function Example({ title, file }: ExampleMeta) {
   const { t } = useLang();
   const id = useId();
+  const { Component, code } = getExample(file);
   return (
     <figure className="docs-example" aria-labelledby={id}>
       <figcaption id={id} className="docs-example__title">
@@ -39,14 +35,7 @@ export function Example({ title, Component, code }: ExampleDef) {
   );
 }
 
-export interface PropDef {
-  readonly name: string;
-  readonly type: string;
-  readonly default?: string;
-  readonly description: L;
-}
-
-export function PropsTable({ props }: { props: readonly PropDef[] }) {
+export function PropsTable({ props }: { props: readonly PropMeta[] }) {
   const { t } = useLang();
   return (
     <div className="docs-scroll" tabIndex={0} role="region" aria-label={t(ui.props)}>
@@ -78,12 +67,7 @@ export function PropsTable({ props }: { props: readonly PropDef[] }) {
   );
 }
 
-export interface KeyDef {
-  readonly keys: readonly string[];
-  readonly action: L;
-}
-
-export function KeyboardTable({ keys }: { keys: readonly KeyDef[] }) {
+export function KeyboardTable({ keys }: { keys: readonly KeyMeta[] }) {
   const { t } = useLang();
   return (
     <table className="docs-table">
@@ -112,19 +96,7 @@ export function KeyboardTable({ keys }: { keys: readonly KeyDef[] }) {
   );
 }
 
-export interface ComponentDoc {
-  readonly slug: string;
-  readonly group: "ai" | "components";
-  /** Component names are code, the same in every language. */
-  readonly name: string;
-  readonly summary: L;
-  readonly examples: readonly ExampleDef[];
-  readonly props: readonly PropDef[];
-  readonly keyboard?: readonly KeyDef[];
-  readonly decisions: readonly { readonly title: L; readonly body: L }[];
-}
-
-export function ComponentPage({ doc }: { doc: ComponentDoc }) {
+export function ComponentPage({ doc }: { doc: ComponentMeta }) {
   const { t } = useLang();
   return (
     <>
