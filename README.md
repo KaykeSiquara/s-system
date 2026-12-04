@@ -45,7 +45,9 @@ dialogs and toasts pick it up too. Styles live in the cascade layers `ss.tokens`
 `ss.base` and `ss.components`, so any unlayered CSS in the app wins without
 `!important`.
 
-React 18.3 or 19. Node 22 or newer.
+React 18.3 or 19. Node 22 or newer. The bundle is marked `"use client"`, so in
+the Next.js App Router the components can be used from Server Components; the
+token values (`tokens`, `themes`) are then client-only.
 
 ## Streaming that a screen reader can follow
 

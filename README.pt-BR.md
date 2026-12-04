@@ -47,7 +47,9 @@ diálogos e toasts renderizados em portal também recebam o tema. Os estilos fic
 nas cascade layers `ss.tokens`, `ss.base` e `ss.components`, então qualquer CSS
 do app fora de layer ganha sem `!important`.
 
-React 18.3 ou 19. Node 22 ou mais novo.
+React 18.3 ou 19. Node 22 ou mais novo. O pacote é marcado com `"use client"`,
+então no App Router do Next.js os componentes podem ser usados em Server
+Components; os valores dos tokens (`tokens`, `themes`) ficam só no cliente.
 
 ## Streaming que o leitor de tela consegue acompanhar
 
