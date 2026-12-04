@@ -8,6 +8,8 @@ scratch: streaming text, citations, confidence, tool calls, agent plans and
 approvals. It also ships an MCP server, so a coding agent can look the system up
 before it writes UI and lint what it wrote.
 
+Docs with live examples: **[s-system-two.vercel.app](https://s-system-two.vercel.app)**
+
 ## What is in it
 
 - **Tokens** in OKLCH, in the W3C Design Tokens format, built into CSS variables,

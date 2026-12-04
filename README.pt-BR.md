@@ -9,6 +9,8 @@ ferramenta, planos de agente e aprovações. Também vem com um servidor MCP, pa
 um agente de código consultar o sistema antes de escrever interface e passar um
 lint no que escreveu.
 
+Documentação com exemplos ao vivo: **[s-system-two.vercel.app](https://s-system-two.vercel.app)**
+
 ## O que tem
 
 - **Tokens** em OKLCH, no formato W3C Design Tokens, gerados em variáveis CSS,
