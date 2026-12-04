@@ -170,3 +170,8 @@ kbd {
 .docs-swatch { block-size: 2.5rem; border: 1px solid var(--ss-border); border-radius: var(--ss-radius-sm); }
 .docs-palette__step { font-weight: 700; }
 .docs-palette__value { color: var(--ss-text-muted); font-size: 0.6875rem; }
+
+.docs-code-input { font-family: var(--ss-font-family-mono); font-size: var(--ss-font-size-sm); line-height: 1.5; }
+.docs-findings { display: grid; gap: var(--ss-space-3); margin: 0; padding: 0; list-style: none; }
+.docs-findings li { padding: var(--ss-space-3); border: 1px solid var(--ss-border); border-radius: var(--ss-radius-md); background: var(--ss-surface); }
+.docs-findings p { margin: var(--ss-space-1) 0 0; font-size: var(--ss-font-size-sm); }

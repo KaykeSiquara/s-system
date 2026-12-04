@@ -34,7 +34,7 @@ Every model response is in one of eight states. Design, label and test each one:
 | idle | nothing requested yet | input ready | nothing |
 | streaming | text is arriving | text grows, a caret, Stop and Pause | "Generating response.", then whole sentences |
 | tool-running | waiting on a tool call | ToolCallCard with status running | the card's name includes its status |
-| awaiting-approval | the model proposed an action | ApprovalCard with the exact changes | focus moves to the card's decision |
+| awaiting-approval | the model proposed an action | ApprovalCard with the exact changes; the plan step says it is waiting | the step's status when focus reaches it; after a decision, focus moves to the record |
 | done | finished normally | final text, citations | "Response complete." |
 | refused | the model declined | its explanation, in normal text, not as an error | the explanation |
 | error | the request failed | Alert tone="danger" with Retry | assertively, once |

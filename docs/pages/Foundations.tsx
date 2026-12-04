@@ -34,6 +34,13 @@ export function Introduction() {
           <li>
             {t({ en: "Six AI components and eight base components, accessible by construction.", pt: "Seis componentes de IA e oito componentes base, acessíveis desde a construção." })}
           </li>
+          <li>
+            <a href={href("agents")}>{t({ en: "An MCP server and a lint", pt: "Um servidor MCP e um lint" })}</a>
+            {t({
+              en: " so coding agents look the system up before writing UI and check what they wrote.",
+              pt: " para agentes de código consultarem o sistema antes de escrever interface e verificarem o que escreveram.",
+            })}
+          </li>
         </ul>
       </Section>
       <Section title={t({ en: "Use", pt: "Uso" })}>

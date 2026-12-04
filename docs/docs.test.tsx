@@ -107,3 +107,19 @@ describe("color page", () => {
     expect(screen.getAllByText("Pass")).toHaveLength(pairs.length * 2);
   });
 });
+
+describe("agents page", () => {
+  it("lints the sample and re-runs on edited code", async () => {
+    window.location.hash = href("agents");
+    render(<App initialLang="en" />);
+    const status = screen.getByText(/errors, .* warnings\./);
+    expect(status).toHaveAttribute("role", "status");
+    expect(status.textContent).not.toMatch(/^0 errors/);
+    const box = screen.getByRole("textbox", { name: "Code to check" });
+    await userEvent.clear(box);
+    await userEvent.type(box, "<p>ok</p>");
+    await userEvent.click(screen.getByRole("button", { name: "Run lint" }));
+    expect(screen.getByText("No findings.")).toHaveAttribute("role", "status");
+    expect(screen.queryAllByRole("listitem").filter((li) => li.closest(".docs-findings"))).toHaveLength(0);
+  });
+});

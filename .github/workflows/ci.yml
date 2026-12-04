@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      # npm ci also runs prepare, which builds the package and the MCP server.
+      - run: npm ci
+      - run: npm test
+      # Tokens up to date, contrast gate, typecheck, docs build.
+      - run: npm run build
+      - run: npm run mcp:smoke
