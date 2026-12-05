@@ -67,7 +67,7 @@ export const tokens = {
   },
   "font": {
     "family": {
-      "sans": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, sans-serif",
+      "sans": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
       "mono": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace"
     },
     "size": {

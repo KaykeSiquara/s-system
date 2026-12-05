@@ -175,3 +175,14 @@ kbd {
 .docs-findings { display: grid; gap: var(--ss-space-3); margin: 0; padding: 0; list-style: none; }
 .docs-findings li { padding: var(--ss-space-3); border: 1px solid var(--ss-border); border-radius: var(--ss-radius-md); background: var(--ss-surface); }
 .docs-findings p { margin: var(--ss-space-1) 0 0; font-size: var(--ss-font-size-sm); }
+
+/* Developer-tool type: page and section headings, the brand and the nav group
+   titles in the mono face; body text and every component stay in the sans. */
+.docs-brand,
+.docs-main > h1,
+.docs-section h2,
+.docs-nav__title {
+  font-family: var(--ss-font-family-mono);
+  letter-spacing: -0.01em;
+}
+.docs-nav__title { letter-spacing: 0.04em; }
