@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { ToastProvider } from "../../src";
 import { pages, findPage, type Group } from "../pages/registry";
 import { ComponentPage } from "./blocks";
@@ -14,6 +14,7 @@ const GROUPS: { id: Group; title: L }[] = [
 const THEME_KEY = "ss-docs-theme";
 
 function useTheme() {
+  // index.html sets the theme before the first paint; start from what it chose.
   const [dark, setDark] = useState(() => {
     if (typeof window === "undefined") return false;
     const saved = window.localStorage.getItem(THEME_KEY);
@@ -28,6 +29,87 @@ function useTheme() {
   return [dark, setDark] as const;
 }
 
+interface Section {
+  readonly id: string;
+  readonly text: string;
+}
+
+/** The page's section headings, for the "On this page" list. Re-read when the page or language changes. */
+function useSections(mainRef: RefObject<HTMLElement | null>, key: string): readonly Section[] {
+  const [sections, setSections] = useState<readonly Section[]>([]);
+  useEffect(() => {
+    const headings = mainRef.current ? [...mainRef.current.querySelectorAll<HTMLHeadingElement>(".docs-section > h2")] : [];
+    setSections(
+      headings.map((h) => ({ id: h.id, text: h.textContent ?? "" })),
+    );
+  }, [mainRef, key]);
+  return sections;
+}
+
+/** Desktop only: a short list of the page's sections beside the text, marking the one being read. */
+function OnThisPage({ sections }: { sections: readonly Section[] }) {
+  const { t } = useLang();
+  const [current, setCurrent] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setCurrent(visible[0].target.id);
+      },
+      { rootMargin: "-60px 0px -70% 0px" },
+    );
+    for (const s of sections) {
+      const el = document.getElementById(s.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [sections]);
+
+  if (sections.length < 2) return <div className="docs-toc" />;
+  return (
+    <aside className="docs-toc" aria-labelledby="docs-toc-title">
+      <p id="docs-toc-title" className="docs-toc__title">
+        {t(ui.onThisPage)}
+      </p>
+      <ul>
+        {sections.map((s) => (
+          <li key={s.id}>
+            <button
+              type="button"
+              aria-current={s.id === current ? "location" : undefined}
+              onClick={() => {
+                const el = document.getElementById(s.id);
+                el?.scrollIntoView?.({ block: "start" });
+                el?.focus({ preventScroll: true });
+              }}
+            >
+              {s.text}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg className="docs-tool__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+    </svg>
+  );
+}
+
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg className="docs-tool__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+    </svg>
+  );
+}
+
 function Shell() {
   const { t, lang, setLang } = useLang();
   const slug = useSlug();
@@ -35,7 +117,10 @@ function Shell() {
   const [dark, setDark] = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
+  const sections = useSections(mainRef, `${slug}:${lang}`);
 
   const title = page ? t(page.title) : t(ui.notFound);
 
@@ -72,24 +157,37 @@ function Shell() {
           <button type="button" className="docs-tool" lang={other === "pt" ? "pt-BR" : "en"} onClick={() => setLang(other)}>
             {t(ui.otherLang)}
           </button>
-          <button type="button" className="docs-tool" aria-pressed={dark} onClick={() => setDark(!dark)}>
-            {t(ui.darkTheme)}
+          <button type="button" className="docs-tool docs-tool--icon" aria-pressed={dark} onClick={() => setDark(!dark)}>
+            <MoonIcon />
+            <span className="docs-tool__label">{t(ui.darkTheme)}</span>
+          </button>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="docs-tool docs-menu-button"
+            aria-expanded={menuOpen}
+            aria-controls="docs-nav-list"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <MenuIcon open={menuOpen} />
+            {t(ui.menu)}
           </button>
         </div>
       </header>
 
       <div className="docs-body">
         <nav className="docs-nav" aria-label={t(ui.navLabel)}>
-          <button
-            type="button"
-            className="docs-nav__toggle"
-            aria-expanded={menuOpen}
-            aria-controls="docs-nav-list"
-            onClick={() => setMenuOpen(!menuOpen)}
+          <div
+            id="docs-nav-list"
+            className="docs-nav__list"
+            data-open={menuOpen || undefined}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && menuOpen) {
+                setMenuOpen(false);
+                menuButtonRef.current?.focus();
+              }
+            }}
           >
-            {t(ui.menu)}
-          </button>
-          <div id="docs-nav-list" className="docs-nav__list" data-open={menuOpen || undefined}>
             {GROUPS.map((group) => (
               <div key={group.id} className="docs-nav__group">
                 <p className="docs-nav__title">{t(group.title)}</p>
@@ -98,7 +196,7 @@ function Shell() {
                     .filter((p) => p.group === group.id)
                     .map((p) => (
                       <li key={p.slug}>
-                        <a href={href(p.slug)} aria-current={p.slug === slug ? "page" : undefined}>
+                        <a href={href(p.slug)} aria-current={p.slug === slug ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                           {t(p.title)}
                         </a>
                       </li>
@@ -109,7 +207,7 @@ function Shell() {
           </div>
         </nav>
 
-        <main id="content" className="docs-main">
+        <main id="content" className="docs-main" ref={mainRef}>
           <h1 ref={headingRef} tabIndex={-1}>
             {title}
           </h1>
@@ -123,6 +221,8 @@ function Shell() {
             <ComponentPage doc={page.doc} />
           )}
         </main>
+
+        <OnThisPage sections={sections} />
       </div>
     </div>
   );

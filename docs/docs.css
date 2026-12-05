@@ -36,20 +36,21 @@ kbd {
 }
 .docs-skip:focus { inset-block-start: var(--ss-space-3); }
 
-/* Header */
+/* Header: one row everywhere. On a phone it keeps the brand, the two
+   preferences as small buttons and the menu; the tagline waits for room. */
 .docs-header {
   position: sticky;
   inset-block-start: 0;
   z-index: var(--ss-layer-sticky);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ss-space-2) var(--ss-space-4);
-  padding: var(--ss-space-3) var(--ss-space-5);
+  gap: var(--ss-space-4);
+  block-size: 3.75rem;
+  padding-inline: var(--ss-space-5);
   border-block-end: 1px solid var(--ss-border);
   background: var(--ss-surface);
 }
-.docs-brand { display: inline-flex; align-items: center; gap: var(--ss-space-2); color: var(--ss-text); font-weight: 800; font-size: var(--ss-font-size-lg); text-decoration: none; }
+.docs-brand { display: inline-flex; align-items: center; gap: var(--ss-space-2); flex: none; color: var(--ss-text); font-weight: 800; font-size: var(--ss-font-size-lg); text-decoration: none; }
 .docs-brand__mark {
   display: grid;
   place-items: center;
@@ -60,10 +61,13 @@ kbd {
   color: var(--ss-surface);
   font-size: var(--ss-font-size-md);
 }
-.docs-header__tagline { flex: 1; margin: 0; color: var(--ss-text-muted); font-size: var(--ss-font-size-sm); }
-.docs-header__tools { display: flex; gap: var(--ss-space-2); }
+.docs-header__tagline { flex: 1; min-inline-size: 0; margin: 0; color: var(--ss-text-muted); font-size: var(--ss-font-size-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docs-header__tools { display: flex; gap: var(--ss-space-2); margin-inline-start: auto; }
 .docs-tool {
-  min-block-size: var(--ss-control-height-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ss-space-2);
+  min-block-size: 2.5rem;
   padding-inline: var(--ss-space-3);
   border: 1px solid var(--ss-border-strong);
   border-radius: var(--ss-radius-md);
@@ -73,14 +77,18 @@ kbd {
   font-size: var(--ss-font-size-sm);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 120ms, transform 120ms;
 }
 .docs-tool:hover { background: var(--ss-surface-sunken); }
+.docs-tool:active { transform: translateY(1px); }
 .docs-tool[aria-pressed="true"] { border-color: var(--ss-accent); color: var(--ss-accent); }
+.docs-tool__icon { flex: none; }
+.docs-menu-button { display: none; }
 
-/* Layout */
-.docs-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); max-inline-size: 84rem; margin-inline: auto; }
-.docs-nav { position: sticky; inset-block-start: 3.75rem; align-self: start; max-block-size: calc(100dvh - 3.75rem); overflow-y: auto; padding: var(--ss-space-5) var(--ss-space-4); }
-.docs-nav__toggle { display: none; }
+/* Layout. Desktop: the nav, the page, and on a wide screen a short list of
+   the page's sections. Phone: the page alone; the nav opens over it. */
+.docs-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); max-inline-size: 90rem; margin-inline: auto; }
+.docs-nav { position: sticky; inset-block-start: 3.75rem; align-self: start; max-block-size: calc(100dvh - 3.75rem); overflow-y: auto; padding: var(--ss-space-5) var(--ss-space-4); overscroll-behavior: contain; }
 .docs-nav__group + .docs-nav__group { margin-block-start: var(--ss-space-5); }
 .docs-nav__title { margin: 0 0 var(--ss-space-2); color: var(--ss-text-muted); font-size: var(--ss-font-size-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 .docs-nav ul { margin: 0; padding: 0; list-style: none; }
@@ -93,30 +101,81 @@ kbd {
   text-decoration: none;
 }
 .docs-nav li a:hover { background: var(--ss-surface-sunken); }
-.docs-nav li a[aria-current="page"] { background: var(--ss-accent-subtle); color: var(--ss-accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--ss-accent); }
+.docs-nav li a[aria-current="page"] { background: var(--ss-accent-subtle); color: var(--ss-accent); font-weight: 700; }
 .docs-main { min-inline-size: 0; padding: var(--ss-space-6) var(--ss-space-6) var(--ss-space-7); }
-.docs-main > h1 { margin: 0 0 var(--ss-space-3); font-size: var(--ss-font-size-2xl); line-height: 1.2; }
+.docs-main > h1 { margin: 0 0 var(--ss-space-3); font-size: var(--ss-font-size-2xl); line-height: 1.2; text-wrap: balance; }
+.docs-toc { display: none; }
 
-@media (max-width: 52rem) {
-  .docs-body { grid-template-columns: 1fr; }
-  .docs-nav { position: static; max-block-size: none; padding: var(--ss-space-3) var(--ss-space-4) 0; }
-  .docs-nav__toggle {
-    display: inline-flex;
-    min-block-size: var(--ss-control-height-md);
-    padding-inline: var(--ss-space-4);
-    border: 1px solid var(--ss-border-strong);
-    border-radius: var(--ss-radius-md);
-    background: var(--ss-surface);
-    color: var(--ss-text);
+@media (min-width: 80rem) {
+  .docs-body { grid-template-columns: 15rem minmax(0, 1fr) 13rem; }
+  .docs-toc {
+    display: block;
+    position: sticky;
+    inset-block-start: 3.75rem;
+    align-self: start;
+    max-block-size: calc(100dvh - 3.75rem);
+    overflow-y: auto;
+    padding: var(--ss-space-6) var(--ss-space-4) var(--ss-space-5) 0;
+  }
+  .docs-toc__title { margin: 0 0 var(--ss-space-2); color: var(--ss-text-muted); font-family: var(--ss-font-family-mono); font-size: var(--ss-font-size-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .docs-toc ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .docs-toc button {
+    inline-size: 100%;
+    padding: var(--ss-space-1) var(--ss-space-2);
+    border: 0;
+    border-radius: var(--ss-radius-sm);
+    background: none;
+    color: var(--ss-text-muted);
     font: inherit;
-    font-weight: 600;
+    font-size: var(--ss-font-size-sm);
+    line-height: 1.4;
+    text-align: start;
     cursor: pointer;
   }
-  .docs-nav__list { display: none; margin-block-start: var(--ss-space-3); }
-  .docs-nav__list[data-open] { display: block; }
-  .docs-main { padding: var(--ss-space-5) var(--ss-space-4) var(--ss-space-7); }
-  .docs-header { padding-inline: var(--ss-space-4); }
+  .docs-toc button:hover { color: var(--ss-text); background: var(--ss-surface-sunken); }
+  .docs-toc button[aria-current] { color: var(--ss-accent); background: var(--ss-accent-subtle); font-weight: 600; }
 }
+
+@media (max-width: 52rem) {
+  .docs-header { gap: var(--ss-space-2); padding-inline: var(--ss-space-4); }
+  .docs-header__tagline { display: none; }
+  .docs-tool__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .docs-tool--icon { inline-size: 2.75rem; justify-content: center; padding: 0; }
+  .docs-tool { min-block-size: 2.75rem; }
+  .docs-menu-button { display: inline-flex; }
+  .docs-body { grid-template-columns: minmax(0, 1fr); }
+  .docs-nav { position: static; max-block-size: none; padding: 0; }
+  .docs-nav__list { display: none; }
+  .docs-nav__list[data-open] {
+    position: fixed;
+    inset: 3.75rem 0 0;
+    z-index: var(--ss-layer-menu);
+    display: block;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--ss-space-5) var(--ss-space-4) calc(var(--ss-space-7) + env(safe-area-inset-bottom));
+    background: var(--ss-surface);
+    box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.35);
+    animation: docs-sheet 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .docs-nav__list[data-open] li a { padding-block: var(--ss-space-2); font-size: var(--ss-font-size-md); }
+  .docs-main { padding: var(--ss-space-5) var(--ss-space-4) var(--ss-space-7); }
+}
+
+@keyframes docs-sheet {
+  from { transform: translateY(-0.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-nav__list[data-open] { animation: none; }
+  .docs-tool { transition: none; }
+}
+
+/* Browser surfaces in the palette. */
+::selection { background: var(--ss-accent-subtle); color: var(--ss-text); }
+:root { color-scheme: light; scrollbar-color: var(--ss-border-strong) transparent; }
+:root[data-ss-theme="dark"] { color-scheme: dark; }
+.docs-section > h2 { scroll-margin-block-start: 5rem; }
+.docs-section > h2:focus { outline: none; }
 
 /* Content */
 .docs-lead { max-inline-size: 46rem; margin: 0 0 var(--ss-space-4); font-size: var(--ss-font-size-lg); color: var(--ss-text); }

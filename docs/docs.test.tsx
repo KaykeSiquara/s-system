@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -96,6 +96,26 @@ describe("navigation", () => {
     render(<App initialLang="en" />);
     await userEvent.click(screen.getByRole("button", { name: "Dark theme" }));
     expect(document.documentElement.dataset.ssTheme).toBe("dark");
+  });
+
+  it("closes the phone menu with Escape and puts focus back on its button", async () => {
+    render(<App initialLang="en" />);
+    const menu = screen.getByRole("button", { name: "Menu" });
+    await userEvent.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+    screen.getByRole("link", { name: "Dialog" }).focus();
+    await userEvent.keyboard("{Escape}");
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+    expect(menu).toHaveFocus();
+  });
+
+  it("lists the page's sections and moves the reading position to one", async () => {
+    window.location.hash = href("color");
+    render(<App initialLang="en" />);
+    const list = screen.getByRole("complementary", { name: "On this page" });
+    const contrast = within(list).getByRole("button", { name: "Contrast" });
+    await userEvent.click(contrast);
+    expect(screen.getByRole("heading", { level: 2, name: "Contrast" })).toHaveFocus();
   });
 });
 

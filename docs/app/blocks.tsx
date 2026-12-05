@@ -7,7 +7,10 @@ export function Section({ title, children }: { title: string; children: ReactNod
   const id = useId();
   return (
     <section className="docs-section" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
+      {/* tabIndex -1: "On this page" moves the reading position here. */}
+      <h2 id={id} tabIndex={-1}>
+        {title}
+      </h2>
       {children}
     </section>
   );

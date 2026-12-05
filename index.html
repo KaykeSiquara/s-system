@@ -4,6 +4,17 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>S-System</title>
+    <!-- Theme and language before the first paint, so a dark page never flashes light. -->
+    <script>
+      try {
+        var t = localStorage.getItem("ss-docs-theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.ssTheme = t;
+        var l = localStorage.getItem("ss-docs-lang");
+        if (l !== "en" && l !== "pt") l = navigator.language.toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
+        document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
