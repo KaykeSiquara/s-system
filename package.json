@@ -77,7 +77,7 @@
   },
   "allowScripts": {
     "github:KaykeSiquara/contrast-gate#e1850abaaba5419d759a9a8e7c752b11335057d2": true,
-    "github:KaykeSiquara/react-keyboard-primitives#f41f8c10fe72e4d5a90bc4cce15a3c7e0aa6f42d": true,
+    "github:KaykeSiquara/react-keyboard-primitives#96f9e2221fadace575975de70c84c4577468bd34": true,
     "esbuild@0.25.12": true
   },
   "bin": {
