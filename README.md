@@ -118,7 +118,10 @@ with no compiler, at the cost of missing patterns built across variables.
 
 `figma-plugin/` runs the same contrast check inside Figma, on Figma Variables.
 Pick a variable collection and it checks every pair in every mode, following
-aliases across collections. Text with transparency is blended over its
+aliases across collections. An alias into another collection is read in that
+collection's mode of the same name, so an app collection's Dark mode is
+checked against the base collection's Dark colours, as a dark theme shows
+them; a collection with no mode of that name uses its default. Text with transparency is blended over its
 background before it is measured, and a translucent background is skipped
 with the reason, because its contrast depends on what sits behind it. The
 pairs default to S-System's own list and can be edited as JSON. A second

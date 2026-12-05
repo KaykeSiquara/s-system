@@ -34,10 +34,33 @@ describe("tokenKey", () => {
 });
 
 describe("resolveColor", () => {
-  it("follows aliases into another collection's default mode", () => {
+  it("falls back to the default mode of a collection with no mode of the same name", () => {
     const s = snapshot();
     expect(resolveColor(s, "v-text", "light")).toEqual(BLACK);
     expect(resolveColor(s, "v-text", "dark")).toEqual(WHITE);
+  });
+
+  it("follows an alias into the other collection's mode of the same name", () => {
+    // An app collection pointing at a themed base collection, as found testing in FigCraft:
+    // with only the base's default mode, the app's Dark mode was checked with Light colours.
+    const s: Snapshot = {
+      collections: [
+        { id: "app", name: "App", defaultModeId: "a-light", modes: [{ modeId: "a-light", name: "Light" }, { modeId: "a-dark", name: "dark " }] },
+        { id: "base", name: "S-System", defaultModeId: "b-light", modes: [{ modeId: "b-light", name: "Light" }, { modeId: "b-dark", name: "Dark" }] },
+      ],
+      variables: [
+        { id: "muted", name: "color/text-muted", collectionId: "base", valuesByMode: { "b-light": BLACK, "b-dark": { r: 0x3a / 255, g: 0x40 / 255, b: 0x48 / 255, a: 1 } } },
+        { id: "bg", name: "color/bg", collectionId: "base", valuesByMode: { "b-light": WHITE, "b-dark": BLACK } },
+        { id: "app-muted", name: "Text/Text muted", collectionId: "app", valuesByMode: { "a-light": { alias: "muted" }, "a-dark": { alias: "muted" } } },
+        { id: "app-bg", name: "Surface/BG", collectionId: "app", valuesByMode: { "a-light": { alias: "bg" }, "a-dark": { alias: "bg" } } },
+      ],
+    };
+    expect(toHex(resolveColor(s, "app-muted", "a-dark")!)).toBe("#3a4048");
+    const report = checkCollection(s, "app", [{ name: "muted on bg", fg: "text-muted", bg: "bg" }]);
+    expect(report.modes.map((m) => [m.mode, m.results[0]?.pass])).toEqual([
+      ["Light", true],
+      ["dark ", false],
+    ]);
   });
 
   it("stops on a cycle instead of looping", () => {

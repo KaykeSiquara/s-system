@@ -67,7 +67,11 @@ export function tokenKey(name: string): string {
 
 const isAlias = (value: VariableValue): value is Alias => "alias" in value;
 
-/** Follows aliases to a colour. An alias into another collection uses that collection's default mode. */
+/**
+ * Follows aliases to a colour. An alias into another collection uses that
+ * collection's mode of the same name ("Dark" in both, as a dark theme sets
+ * them), or its default mode when it has no mode of that name.
+ */
 export function resolveColor(snapshot: Snapshot, variableId: string, modeId: string, seen = new Set<string>()): Rgba | undefined {
   if (seen.has(variableId)) return undefined;
   seen.add(variableId);
@@ -78,8 +82,16 @@ export function resolveColor(snapshot: Snapshot, variableId: string, modeId: str
   if (!isAlias(value)) return value;
   const target = snapshot.variables.find((v) => v.id === value.alias);
   if (!target) return undefined;
-  const nextMode = target.collectionId === variable.collectionId ? modeId : defaultMode(snapshot, target.collectionId) ?? modeId;
+  const nextMode = target.collectionId === variable.collectionId ? modeId : sameNamedMode(snapshot, variable.collectionId, modeId, target.collectionId);
   return resolveColor(snapshot, target.id, nextMode, seen);
+}
+
+/** The mode of another collection with the same name as `modeId`, else that collection's default mode. */
+function sameNamedMode(snapshot: Snapshot, fromCollectionId: string, modeId: string, toCollectionId: string): string {
+  const name = snapshot.collections.find((c) => c.id === fromCollectionId)?.modes.find((m) => m.modeId === modeId)?.name;
+  const target = snapshot.collections.find((c) => c.id === toCollectionId);
+  const match = name ? target?.modes.find((m) => m.name.trim().toLowerCase() === name.trim().toLowerCase()) : undefined;
+  return match?.modeId ?? target?.defaultModeId ?? modeId;
 }
 
 function defaultMode(snapshot: Snapshot, collectionId: string): string | undefined {

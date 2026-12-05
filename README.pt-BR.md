@@ -122,7 +122,10 @@ variáveis.
 
 O `figma-plugin/` roda a mesma checagem de contraste dentro do Figma, nas
 Figma Variables. Escolha uma coleção de variáveis e ele verifica cada par em
-cada modo, seguindo aliases entre coleções. Texto com transparência é
+cada modo, seguindo aliases entre coleções. Um alias para outra coleção é lido
+no modo de mesmo nome dela: o modo Dark da coleção de um produto é conferido
+com as cores Dark da coleção base, como um tema escuro as mostra. Uma coleção
+sem modo com esse nome usa o modo padrão. Texto com transparência é
 misturado ao fundo antes de ser medido, e um fundo translúcido é pulado com o
 motivo, porque o contraste dele depende do que está atrás. Os pares começam
 com a lista do próprio S-System e podem ser editados em JSON. Um segundo botão
