@@ -9,7 +9,7 @@ ferramenta, planos de agente e aprovações. Também vem com um servidor MCP, pa
 um agente de código consultar o sistema antes de escrever interface e passar um
 lint no que escreveu.
 
-Documentação com exemplos ao vivo: **[s-system-two.vercel.app](https://s-system-two.vercel.app)**
+Documentação com exemplos ao vivo: **[siquara-system.vercel.app](https://siquara-system.vercel.app)**
 
 ## O que tem
 

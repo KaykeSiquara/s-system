@@ -8,7 +8,7 @@ scratch: streaming text, citations, confidence, tool calls, agent plans and
 approvals. It also ships an MCP server, so a coding agent can look the system up
 before it writes UI and lint what it wrote.
 
-Docs with live examples: **[s-system-two.vercel.app](https://s-system-two.vercel.app)**
+Docs with live examples: **[siquara-system.vercel.app](https://siquara-system.vercel.app)**
 
 ## What is in it
 
