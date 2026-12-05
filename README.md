@@ -126,7 +126,9 @@ background before it is measured, and a translucent background is skipped
 with the reason, because its contrast depends on what sits behind it. The
 pairs default to S-System's own list and can be edited as JSON. A second
 button creates S-System's colours as a collection with Light and Dark modes,
-which is the starting point for a Figma library that matches the code.
+which is the starting point for a Figma library that matches the code. On a
+Figma plan that allows one mode per collection (the free plan), it makes two
+collections instead, S-System Light and S-System Dark, and says so.
 
 ```sh
 npm run build:plugin

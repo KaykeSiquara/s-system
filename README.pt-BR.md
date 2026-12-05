@@ -130,7 +130,9 @@ misturado ao fundo antes de ser medido, e um fundo translúcido é pulado com o
 motivo, porque o contraste dele depende do que está atrás. Os pares começam
 com a lista do próprio S-System e podem ser editados em JSON. Um segundo botão
 cria as cores do S-System como uma coleção com modos Light e Dark, o ponto de
-partida para uma biblioteca no Figma igual ao código.
+partida para uma biblioteca no Figma igual ao código. Num plano do Figma que
+só permite um modo por coleção (o gratuito), ele cria duas coleções, S-System
+Light e S-System Dark, e avisa.
 
 ```sh
 npm run build:plugin

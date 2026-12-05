@@ -32,9 +32,13 @@ figma.ui.onmessage = async (message: UiMessage) => {
       figma.ui.postMessage({ type: "report", report });
     }
     if (message.type === "create") {
-      const id = await createSystemVariables();
+      const { id, split } = await createSystemVariables();
       await sendCollections(id);
-      figma.notify("Created the S-System colour variables with Light and Dark modes.");
+      figma.notify(
+        split
+          ? "This Figma plan allows one mode per collection, so the colours are in two collections: S-System Light and S-System Dark."
+          : "Created the S-System colour variables with Light and Dark modes.",
+      );
     }
   } catch (error) {
     figma.ui.postMessage({ type: "error", message: (error as Error).message });
@@ -92,18 +96,64 @@ async function takeSnapshot(collectionId: string): Promise<Snapshot> {
   return { collections: [...collections.values()], variables: [...variables.values()] };
 }
 
-async function createSystemVariables(): Promise<string> {
-  const existing = await figma.variables.getLocalVariableCollectionsAsync();
-  if (existing.some((c) => c.name === SYSTEM_COLLECTION)) {
-    throw new Error(`This file already has a collection named "${SYSTEM_COLLECTION}". Rename or delete it first.`);
+/**
+ * Creates S-System's colours as one collection with Light and Dark modes. On a
+ * Figma plan that allows a single mode per collection, it makes two collections
+ * instead, "S-System Light" and "S-System Dark". Nothing half-made is left behind.
+ */
+async function createSystemVariables(): Promise<{ id: string; split: boolean }> {
+  const names = [SYSTEM_COLLECTION, `${SYSTEM_COLLECTION} Light`, `${SYSTEM_COLLECTION} Dark`];
+  for (const c of await figma.variables.getLocalVariableCollectionsAsync()) {
+    if (!names.includes(c.name)) continue;
+    // An empty one is what an interrupted attempt leaves; it is safe to replace.
+    if (c.variableIds.length === 0) c.remove();
+    else throw new Error(`This file already has a collection named "${c.name}". Rename or delete it first.`);
   }
-  const collection = figma.variables.createVariableCollection(SYSTEM_COLLECTION);
-  const light = collection.modes[0]?.modeId;
-  if (!light) throw new Error("Figma created the collection without a mode.");
-  collection.renameMode(light, "Light");
-  const dark = collection.addMode("Dark");
-  const modeIds: Record<string, string> = { light, dark };
 
+  const collection = figma.variables.createVariableCollection(SYSTEM_COLLECTION);
+  let dark: string;
+  let light: string;
+  try {
+    light = firstMode(collection, "Light");
+    dark = collection.addMode("Dark");
+  } catch {
+    // Most often the plan's one-mode limit.
+    collection.remove();
+    return { id: createSingleModeCollections(), split: true };
+  }
+  try {
+    fill(collection, { light, dark });
+  } catch (error) {
+    collection.remove();
+    throw error;
+  }
+  return { id: collection.id, split: false };
+}
+
+/** One collection per theme, for plans that allow a single mode. Returns the Light one. */
+function createSingleModeCollections(): string {
+  const made: VariableCollection[] = [];
+  try {
+    for (const [theme, label] of [["light", "Light"], ["dark", "Dark"]] as const) {
+      const collection = figma.variables.createVariableCollection(`${SYSTEM_COLLECTION} ${label}`);
+      made.push(collection);
+      fill(collection, { [theme]: firstMode(collection, label) });
+    }
+    return made[0]!.id;
+  } catch (error) {
+    for (const c of made) c.remove();
+    throw error;
+  }
+}
+
+function firstMode(collection: VariableCollection, name: string): string {
+  const modeId = collection.modes[0]?.modeId;
+  if (!modeId) throw new Error("Figma created the collection without a mode.");
+  collection.renameMode(modeId, name);
+  return modeId;
+}
+
+function fill(collection: VariableCollection, modeIds: Record<string, string>) {
   for (const colour of systemColours(themes)) {
     const variable = figma.variables.createVariable(colour.name, collection, "COLOR");
     variable.scopes = colour.name.includes("text") || colour.name.endsWith("on-accent") ? ["TEXT_FILL"] : ["ALL_FILLS", "STROKE_COLOR"];
@@ -112,5 +162,4 @@ async function createSystemVariables(): Promise<string> {
       if (modeId) variable.setValueForMode(modeId, { r: rgb.r, g: rgb.g, b: rgb.b, a: 1 });
     }
   }
-  return collection.id;
 }
