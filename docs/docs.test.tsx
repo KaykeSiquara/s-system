@@ -18,7 +18,7 @@ function go(slug: string) {
 
 beforeEach(() => {
   window.localStorage.clear();
-  window.location.hash = "";
+  window.location.hash = href("introduction");
 });
 afterEach(() => {
   document.documentElement.removeAttribute("data-ss-theme");
@@ -141,5 +141,35 @@ describe("agents page", () => {
     await userEvent.click(screen.getByRole("button", { name: "Run lint" }));
     expect(screen.getByText("No findings.")).toHaveAttribute("role", "status");
     expect(screen.queryAllByRole("listitem").filter((li) => li.closest(".docs-findings"))).toHaveLength(0);
+  });
+});
+
+describe("landing", () => {
+  beforeEach(() => {
+    window.location.hash = "";
+  });
+
+  it.each(LANGS)("explains in three steps, ends with the demo, and has no axe violations in %s", async (lang) => {
+    const { container } = render(<App initialLang={lang} />);
+    const t = (en: string, pt: string) => (lang === "en" ? en : pt);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(t("A design system for AI interfaces", "Design system para interfaces com IA"));
+    const how = screen.getByRole("region", { name: t("How it works, in three steps", "Como funciona, em três passos") });
+    expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(3);
+    const close = screen.getByRole("region", { name: t("See every component working", "Veja cada componente funcionando") });
+    expect(within(close).getByRole("link", { name: t("Try the demo", "Testar a demo") })).toHaveAttribute("href", href("streaming-response"));
+    expect(screen.getByRole("link", { name: t("Docs", "Documentação") })).toHaveAttribute("href", href("introduction"));
+    const result = await axe.run(container, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes[0]?.target})`)).toEqual([]);
+  });
+
+  it("goes from the landing to the docs and back", () => {
+    render(<App initialLang="en" />);
+    go("introduction");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Introduction");
+    go("");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A design system for AI interfaces");
   });
 });

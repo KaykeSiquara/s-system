@@ -3,31 +3,15 @@ import { ToastProvider } from "../../src";
 import { pages, findPage, type Group } from "../pages/registry";
 import { ComponentPage } from "./blocks";
 import { LangProvider, ui, useLang, type Lang, type L } from "./i18n";
+import { Landing } from "./Landing";
 import { href, useSlug } from "./router";
+import { useTheme } from "./theme";
 
 const GROUPS: { id: Group; title: L }[] = [
   { id: "foundations", title: ui.groupFoundations },
   { id: "ai", title: ui.groupAi },
   { id: "components", title: ui.groupComponents },
 ];
-
-const THEME_KEY = "ss-docs-theme";
-
-function useTheme() {
-  // index.html sets the theme before the first paint; start from what it chose.
-  const [dark, setDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved) return saved === "dark";
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false;
-  });
-  useEffect(() => {
-    // On <html>, so dialogs and toasts rendered into <body> get the theme too.
-    document.documentElement.dataset.ssTheme = dark ? "dark" : "light";
-    window.localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
-  }, [dark]);
-  return [dark, setDark] as const;
-}
 
 interface Section {
   readonly id: string;
@@ -213,7 +197,7 @@ function Shell() {
           </h1>
           {!page ? (
             <p>
-              <a href={href("")}>{t(ui.backHome)}</a>
+              <a href={href("introduction")}>{t(ui.backHome)}</a>
             </p>
           ) : page.group === "foundations" ? (
             <page.Component />
@@ -228,6 +212,12 @@ function Shell() {
   );
 }
 
+/** The empty route is the landing; every other one is a docs page. */
+function Root() {
+  const slug = useSlug();
+  return slug === "" ? <Landing /> : <LocalizedToasts />;
+}
+
 function LocalizedToasts() {
   const { t } = useLang();
   return (
@@ -240,7 +230,7 @@ function LocalizedToasts() {
 export function App({ initialLang }: { initialLang?: Lang }) {
   return (
     <LangProvider {...(initialLang ? { initial: initialLang } : {})}>
-      <LocalizedToasts />
+      <Root />
     </LangProvider>
   );
 }

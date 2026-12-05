@@ -13,6 +13,7 @@
         var l = localStorage.getItem("ss-docs-lang");
         if (l !== "en" && l !== "pt") l = navigator.language.toLowerCase().indexOf("pt") === 0 ? "pt" : "en";
         document.documentElement.lang = l === "pt" ? "pt-BR" : "en";
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.motion = "on";
       } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
