@@ -227,18 +227,8 @@ export function Landing() {
               <h2 id="landing-how-title" className="landing-title">
                 {tt("How it works, in three steps", "Como funciona, em três passos")}
               </h2>
-              {/* Desktop with motion only: says the steps move with the scroll, and which one is on show. */}
-              <p className="landing-hint" data-scroll-hint aria-hidden="true">
-                <span className="landing-hint__cue">
-                  <span className="landing-hint__mouse">
-                    <span />
-                  </span>
-                  {tt("Scroll to move through them", "Role a página para avançar")}
-                </span>
-                <span className="landing-hint__count">
-                  {tt("Step", "Passo")} <strong data-step-count>1</strong> {tt("of", "de")} {steps.length}
-                </span>
-              </p>
+              {/* Desktop with motion only: a quiet sign that the steps move with the scroll. */}
+              <span className="landing-scroll-cue" data-scroll-hint aria-hidden="true" />
             </div>
             <div className="landing-steps">
               <span className="landing-progress" aria-hidden="true">
