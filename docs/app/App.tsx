@@ -133,7 +133,6 @@ function Shell() {
       </a>
       <header className="docs-header">
         <a className="docs-brand" href={href("")}>
-          <span className="docs-brand__mark" aria-hidden="true">S</span>
           S-System
         </a>
         <p className="docs-header__tagline">{t(ui.tagline)}</p>

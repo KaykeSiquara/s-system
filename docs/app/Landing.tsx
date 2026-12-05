@@ -148,9 +148,6 @@ export function Landing() {
       <header className="landing-top">
         <div className="landing-wrap landing-top__wrap">
           <a className="docs-brand" href={href("")}>
-            <span className="docs-brand__mark" aria-hidden="true">
-              S
-            </span>
             S-System
           </a>
           <nav className="landing-nav" aria-label={tt("Sections", "Seções")}>
@@ -226,9 +223,23 @@ export function Landing() {
 
         <section id="how" className="landing-how" aria-labelledby="landing-how-title" data-steps>
           <div className="landing-wrap">
-            <h2 id="landing-how-title" className="landing-title">
-              {tt("How it works, in three steps", "Como funciona, em três passos")}
-            </h2>
+            <div className="landing-how__head">
+              <h2 id="landing-how-title" className="landing-title">
+                {tt("How it works, in three steps", "Como funciona, em três passos")}
+              </h2>
+              {/* Desktop with motion only: says the steps move with the scroll, and which one is on show. */}
+              <p className="landing-hint" data-scroll-hint aria-hidden="true">
+                <span className="landing-hint__cue">
+                  <span className="landing-hint__mouse">
+                    <span />
+                  </span>
+                  {tt("Scroll to move through them", "Role a página para avançar")}
+                </span>
+                <span className="landing-hint__count">
+                  {tt("Step", "Passo")} <strong data-step-count>1</strong> {tt("of", "de")} {steps.length}
+                </span>
+              </p>
+            </div>
             <div className="landing-steps">
               <span className="landing-progress" aria-hidden="true">
                 <span data-step-progress />
