@@ -34,7 +34,7 @@ up before writing UI, and a Figma plugin that runs the same contrast gate.
 ## Operating Context
 
 - Installed from GitHub (`github:KaykeSiquara/s-system`), not npm yet.
-- Used by S-BuyPilot and Lumos.
+- Used by BuyPilot and Lumos.
 - Docs: a Vite single-page site with hash routes, in English and Brazilian
   Portuguese, light and dark, live examples for every component.
 
