@@ -105,6 +105,13 @@ describe("JSX rules", () => {
     const streaming = `for await (const chunk of stream) setText((t) => t + chunk);\n${live}`;
     expect(only(streaming, "no-live-stream")).toHaveLength(1);
   });
+
+  it("reads components as well as HTML tags", () => {
+    // Written by an agent without the MCP server, in the before/after experiment.
+    const code = 'const [streaming, setStreaming] = useState(true);\n<Card aria-live="polite">{text}</Card>';
+    expect(only(code, "no-live-stream").map((f) => f.line)).toEqual([2]);
+    expect(lintCode("const ref = useRef<ReturnType<typeof setInterval> | null>(null);").findings).toEqual([]);
+  });
 });
 
 describe("no-outline-none", () => {

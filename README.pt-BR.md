@@ -118,6 +118,36 @@ o texto do código, não uma árvore sintática, então funciona em TSX, JSX, HT
 CSS sem compilador. O preço é deixar passar padrões montados em várias
 variáveis.
 
+### Isso muda o que o agente escreve?
+
+Quatro agentes escreveram as mesmas duas telas, dois sem o servidor e dois com
+ele ([`experiment/`](experiment)). Sem ele, as duas telas importaram
+componentes que não existem e nenhuma renderizou. O chat ainda pôs a resposta
+em streaming numa região `aria-live`, que entrega 152 mudanças ao leitor de
+tela para uma resposta só. Com o servidor, as duas telas compilaram, passaram
+no axe e no lint, usaram os componentes de IA, e o chat fez 6 anúncios: o
+início, cada frase e o fim. Foi uma rodada por tela, então mostra o tipo de
+diferença, não o tamanho dela. O experimento também achou uma falha no lint, já
+corrigida: ele só lia tags minúsculas e deixava passar `aria-live` num
+componente.
+
+## Biblioteca no Figma
+
+[`figma-library/s-system.fig`](figma-library/s-system.fig) traz os componentes
+como componentes do Figma: Button (quatro variantes, três tamanhos), Field,
+Select, Checkbox, Badge, Alert, Tabs, Table, Dialog e Toast, e os componentes
+de IA (StreamingResponse em quatro estados, ConfidenceIndicator, Citation,
+ToolCallCard, AgentPlan e ApprovalCard). Cada cor está ligada a uma variável da
+coleção S-System, que tem os modos Light e Dark, então trocar o modo de um
+frame mostra o tema escuro; uma terceira página mostra os dois lado a lado. O
+arquivo é gerado a partir dos tokens por [`figma-library/build.py`](figma-library/build.py),
+e a checagem de acessibilidade do FigCraft passa nas 291 camadas, nos dois
+modos. O `.fig` sai do exportador do FigCraft, que o próprio FigCraft chama de
+experimental: ele reabre sem perder nada, mas ainda não foi aberto no Figma. O
+texto usa IBM Plex Sans, que o Figma já tem.
+
+![Os componentes de IA no Figma, claro e escuro](figma-library/preview-light-and-dark.png)
+
 ## Plugin de Figma
 
 O `figma-plugin/` roda a mesma checagem de contraste dentro do Figma, nas
@@ -174,6 +204,8 @@ npm run tokens       # regera CSS, TS e a config do gate a partir de tokens/toke
 | `mcp/` | O servidor MCP, o lint e as diretrizes |
 | `docs/` | O site de documentação e os exemplos |
 | `figma-plugin/` | O plugin de Figma |
+| `figma-library/` | A biblioteca no Figma e o script que a gera |
+| `experiment/` | O experimento antes/depois com agentes de código |
 
 ## Feito sobre
 

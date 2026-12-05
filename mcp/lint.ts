@@ -256,9 +256,13 @@ interface JsxTag {
   readonly index: number;
 }
 
-/** Lower-case opening tags with their attribute text, skipping braces and strings inside. */
+/**
+ * Opening tags with their attribute text, skipping braces and strings inside.
+ * Components count too: <Card aria-live="polite"> puts streamed text in a live
+ * region as surely as a <div> does.
+ */
 function* jsxTags(source: string): Generator<JsxTag> {
-  const open = /<([a-z][a-z0-9-]*)(?=[\s/>])/g;
+  const open = /<([A-Za-z][A-Za-z0-9.-]*)(?=[\s/>])/g;
   for (const m of source.matchAll(open)) {
     const start = m.index + m[0].length;
     let depth = 0;

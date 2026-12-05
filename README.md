@@ -114,6 +114,35 @@ controls where a component exists, `onClick` on a `div`, images without `alt`,
 source text rather than a syntax tree, so it works on TSX, JSX, HTML and CSS
 with no compiler, at the cost of missing patterns built across variables.
 
+### Does it change what agents write?
+
+Four agents wrote the same two screens, two without the server and two with it
+([`experiment/`](experiment)). Without it, both screens imported components
+that don't exist and neither rendered. The chat also put the streamed answer
+in an `aria-live` region, which hands a screen reader 152 changes for one
+answer. With the server, both screens compiled, passed axe and the lint, used
+the AI components, and the chat made 6 announcements: the start, each sentence
+and the end. One run per screen, so it shows the kind of difference, not its
+size. The experiment also caught a lint gap, now fixed: it read only lowercase
+tags and missed `aria-live` on a component.
+
+## Figma library
+
+[`figma-library/s-system.fig`](figma-library/s-system.fig) holds the
+components as Figma components: Button (four variants, three sizes), Field,
+Select, Checkbox, Badge, Alert, Tabs, Table, Dialog and Toast, then the AI
+components (StreamingResponse in four states, ConfidenceIndicator, Citation,
+ToolCallCard, AgentPlan and ApprovalCard). Every colour is bound to a variable
+of the S-System collection, which has Light and Dark modes, so switching a
+frame's mode shows the dark theme; a third page shows both side by side. The
+file is generated from the tokens by [`figma-library/build.py`](figma-library/build.py),
+and FigCraft's accessibility check passes all 291 layers in both modes. The
+`.fig` comes from FigCraft's exporter, which FigCraft calls experimental: it
+reopens with nothing lost, but it has not yet been opened in Figma itself. The
+text is set in IBM Plex Sans, which Figma has built in.
+
+![The AI components in Figma, light and dark](figma-library/preview-light-and-dark.png)
+
 ## Figma plugin
 
 `figma-plugin/` runs the same contrast check inside Figma, on Figma Variables.
@@ -169,6 +198,8 @@ npm run tokens       # regenerate CSS, TS and the gate config from tokens/tokens
 | `mcp/` | The MCP server, the lint and the guidelines |
 | `docs/` | The docs site and its examples |
 | `figma-plugin/` | The Figma plugin |
+| `figma-library/` | The Figma library and the script that builds it |
+| `experiment/` | The before/after experiment with coding agents |
 
 ## Built on
 

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@kaykesiquara/s-system": ["../src/index.ts"] },
+    "types": ["vite/client"]
+  },
+  "include": ["without-mcp", "with-mcp", "../src/vite-env.d.ts"]
+}

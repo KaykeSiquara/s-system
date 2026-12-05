@@ -1,0 +1,14 @@
+{
+  "without-mcp/ChatScreen.tsx": {
+    "renders": true,
+    "liveRegionUpdates": 152,
+    "axe": [
+      "aria-prohibited-attr (serious)"
+    ]
+  },
+  "without-mcp/AgentRunScreen.tsx": {
+    "renders": true,
+    "liveRegionUpdates": 0,
+    "axe": []
+  }
+}
