@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T03:39:33+00:00",
+  "title": "Design System: S-System",
+  "extensions": {
+    "colorMeta": {
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "oklch(0.490 0.165 262)",
+        "tonalRamp": [
+          "oklch(0.270 0.080 262)",
+          "oklch(0.490 0.165 262)",
+          "oklch(0.560 0.170 260)",
+          "oklch(0.780 0.110 255)",
+          "oklch(0.935 0.028 255)"
+        ]
+      },
+      "model-violet": {
+        "role": "secondary",
+        "displayName": "Model Violet",
+        "canonical": "oklch(0.500 0.160 300)",
+        "tonalRamp": [
+          "oklch(0.280 0.075 300)",
+          "oklch(0.500 0.160 300)",
+          "oklch(0.790 0.100 300)",
+          "oklch(0.940 0.030 300)"
+        ]
+      },
+      "cool-paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "oklch(0.975 0.004 250)",
+        "tonalRamp": [
+          "oklch(0.145 0.012 250)",
+          "oklch(0.255 0.016 250)",
+          "oklch(0.340 0.018 250)",
+          "oklch(0.440 0.018 250)",
+          "oklch(0.540 0.016 250)",
+          "oklch(0.800 0.010 250)",
+          "oklch(0.945 0.006 250)",
+          "oklch(0.995 0.002 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Mono headline",
+        "purpose": "Docs page titles: component names as written in code."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose and component text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-sheet",
+        "value": "0 12px 24px -12px rgb(0 0 0 / 0.35)",
+        "purpose": "The docs' phone menu sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "120ms",
+        "purpose": "Hover and press."
+      },
+      {
+        "name": "base",
+        "value": "200ms",
+        "purpose": "State changes."
+      },
+      {
+        "name": "slow",
+        "value": "320ms",
+        "purpose": "Entrances."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Default easing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "docs-phone",
+        "value": "52rem"
+      },
+      {
+        "name": "docs-toc",
+        "value": "80rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action.",
+      "html": "<button class=\"ds-btn\">Compare quotes</button>",
+      "css": ".ds-btn{height:2.5rem;padding:0 1rem;border:0;border-radius:.5rem;background:oklch(0.490 0.165 262);color:oklch(0.995 0.002 250);font:600 1rem 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;transition:background-color 120ms}.ds-btn:hover{background:oklch(0.270 0.080 262)}.ds-btn:focus-visible{outline:2px solid oklch(0.560 0.170 260);outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A second action beside the primary.",
+      "html": "<button class=\"ds-btn2\">Stop</button>",
+      "css": ".ds-btn2{height:2.5rem;padding:0 1rem;border:1px solid oklch(0.540 0.016 250);border-radius:.5rem;background:oklch(0.995 0.002 250);color:oklch(0.180 0.014 250);font:600 1rem 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.ds-btn2:hover{background:oklch(0.945 0.006 250)}.ds-btn2:focus-visible{outline:2px solid oklch(0.560 0.170 260);outline-offset:2px}"
+    },
+    {
+      "name": "AI Badge",
+      "kind": "chip",
+      "refersTo": "ai-badge",
+      "description": "Marks something the model produced.",
+      "html": "<span class=\"ds-ai\">AI</span>",
+      "css": ".ds-ai{display:inline-block;padding:.125rem .625rem;border-radius:999px;background:oklch(0.940 0.030 300);color:oklch(0.500 0.160 300);font:700 .75rem 'IBM Plex Sans',system-ui,sans-serif}"
+    },
+    {
+      "name": "Docs Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "A docs nav list; the current page tinted.",
+      "html": "<ul class=\"ds-nav\"><li><a href=\"#\">Button</a></li><li><a href=\"#\" aria-current=\"page\">StreamingResponse</a></li></ul>",
+      "css": ".ds-nav{margin:0;padding:0;list-style:none;font:400 .875rem 'IBM Plex Sans',system-ui,sans-serif}.ds-nav a{display:block;padding:.25rem .5rem;border-radius:.25rem;color:oklch(0.180 0.014 250);text-decoration:none}.ds-nav a:hover{background:oklch(0.945 0.006 250)}.ds-nav a[aria-current=page]{background:oklch(0.935 0.028 255);color:oklch(0.490 0.165 262);font-weight:700}.ds-nav a:focus-visible{outline:2px solid oklch(0.560 0.170 260);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lab Notebook",
+    "overview": "Precise and annotated: every state a model response can be in has its own\nentry, its own announcement and its own test, the way a lab notebook records\neach run. The look is cool and quiet so the content of the AI's work stands\nout; blue means \"you can act\", violet means \"the model did this\", and status\ncolours mean exactly their status.",
+    "keyCharacteristics": [
+      "Cool neutrals on hue 250, one action blue, violet reserved for AI.",
+      "IBM Plex Sans for reading; JetBrains Mono for headings in the docs and for code.",
+      "Contrast gated at WCAG 2.2 AA in both themes at build time.",
+      "Meaning never rides on colour alone: words and symbols carry every state."
+    ],
+    "rules": [
+      {
+        "name": "The Violet Means Model Rule",
+        "body": "Violet is used only for things the model produced or is doing; it never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gate Rule",
+        "body": "Every documented text/background pair passes AA in both themes, or the build fails.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour from a token; the lint fails on fixed colours.",
+      "**Do** pair every state colour with a word or symbol.",
+      "**Do** announce streamed text by sentence, never by token."
+    ],
+    "donts": [
+      "**Don't** use violet for anything the model did not produce.",
+      "**Don't** add a colour pair without adding it to `tokens/pairs.json` and the gate.",
+      "**Don't** mark the active nav item with a side stripe."
+    ]
+  }
+}
