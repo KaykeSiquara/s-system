@@ -1,9 +1,10 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { AgentPlan, ApprovalCard, Badge, ConfidenceIndicator, ToolCallCard, type PlanStep } from "../../src";
 import { useLang, type L } from "./i18n";
 import { LandingMotion } from "./LandingMotion";
 import { href } from "./router";
 import { useTheme } from "./theme";
+import kit from "./kit.module.css";
 import "./landing.css";
 
 const GITHUB = "https://github.com/KaykeSiquara/s-system";
@@ -31,6 +32,59 @@ function MoonIcon() {
     </svg>
   );
 }
+
+const svg = (d: ReactNode) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+);
+const ICON = {
+  swatch: svg(
+    <>
+      <circle cx="8" cy="8" r="4" />
+      <circle cx="16" cy="9" r="3" />
+      <circle cx="11" cy="16" r="4" />
+    </>,
+  ),
+  blocks: svg(
+    <>
+      <rect x="3" y="3" width="8" height="8" rx="1.5" />
+      <rect x="13" y="3" width="8" height="8" rx="1.5" />
+      <rect x="3" y="13" width="8" height="8" rx="1.5" />
+      <path d="M17 13v8M13 17h8" />
+    </>,
+  ),
+  access: svg(
+    <>
+      <circle cx="12" cy="4.5" r="1.5" />
+      <path d="M5 8.5 12 10l7-1.5M12 10v4l-3 6.5M12 14l3 6.5" />
+    </>,
+  ),
+  code: svg(<path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />),
+  frame: svg(
+    <>
+      <path d="M7 3v18M17 3v18M3 7h18M3 17h18" />
+    </>,
+  ),
+  agent: svg(
+    <>
+      <rect x="4" y="7" width="16" height="12" rx="3" />
+      <path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5" />
+    </>,
+  ),
+  mark: svg(
+    <>
+      <path d="M16 6.5c-1-1.4-2.6-2-4.3-2-2.4 0-4.2 1.3-4.2 3.3 0 4.6 9.3 2.6 9.3 7.6 0 2.2-2 3.6-4.6 3.6-2 0-3.8-.8-4.7-2.4" />
+    </>,
+  ),
+};
+
+/** A wire from each of `n` rows into the middle, or out from the middle. */
+const wires = (n: number, out: boolean) =>
+  Array.from({ length: n }, (_, i) => {
+    const y = ((i + 0.5) / n) * 100;
+    return out ? `M0 50 C 55 50, 45 ${y}, 100 ${y}` : `M0 ${y} C 55 ${y}, 45 50, 100 50`;
+  });
 
 export function Landing() {
   const { t, lang, setLang } = useLang();
@@ -142,12 +196,114 @@ export function Landing() {
     },
   ];
 
-  const facts = [
-    { value: 6, label: tt("AI components", "componentes de IA") },
-    { value: 8, label: tt("base components", "componentes base") },
-    { value: 1, label: tt("MCP server for coding agents", "servidor MCP para agentes de código") },
+  // The cards around the headline: pieces of what is inside, where they sit.
+  const floaters: { x: string; y: string; w?: string; depth: number; far?: boolean; wide?: boolean; bob: string; card: ReactNode }[] = [
+    {
+      x: "2%",
+      y: "30%",
+      w: "12.5rem",
+      depth: 1.4,
+      bob: "5.5s",
+      card: (
+        <>
+          <span className={kit.fhead}>Token</span>
+          <code>--ss-accent</code>
+        </>
+      ),
+    },
+    {
+      x: "6%",
+      y: "58%",
+      w: "13rem",
+      depth: 2.2,
+      bob: "7s",
+      card: (
+        <>
+          <span className={kit.fhead}>
+            {tt("Confidence", "Certeza")} <span className={kit.ftag}>{tt("Medium", "Média")}</span>
+          </span>
+          {tt("One price came from a WhatsApp message.", "Um preço veio de uma mensagem de WhatsApp.")}
+        </>
+      ),
+    },
+    {
+      x: "-2%",
+      y: "84%",
+      w: "12rem",
+      depth: 0.7,
+      far: true,
+      wide: true,
+      bob: "6.5s",
+      card: (
+        <>
+          <span className={kit.fhead}>{tt("Contrast", "Contraste")}</span>
+          AA {tt("in both themes", "nos dois temas")}
+        </>
+      ),
+    },
+    {
+      x: "83%",
+      y: "26%",
+      w: "14rem",
+      depth: 1.8,
+      bob: "6s",
+      card: (
+        <>
+          <span className={kit.fhead}>
+            {tt("Tool", "Ferramenta")} <span className={kit.ftag}>{tt("Running", "Rodando")}</span>
+          </span>
+          <code>validate_cnpj</code>
+        </>
+      ),
+    },
+    {
+      x: "84%",
+      y: "56%",
+      w: "13rem",
+      depth: 1,
+      bob: "8s",
+      card: (
+        <>
+          <span className={kit.fhead}>Lint</span>
+          <code>#2563eb</code> → <code>var(--ss-accent)</code>
+        </>
+      ),
+    },
+    {
+      x: "81%",
+      y: "82%",
+      w: "14rem",
+      depth: 0.6,
+      far: true,
+      wide: true,
+      bob: "7.5s",
+      card: (
+        <>
+          <span className={kit.fhead}>MCP</span>
+          <code>get_component</code>
+        </>
+      ),
+    },
   ];
-  const serif = (text: string) => <em className="landing-serif">{text}</em>;
+
+  const figures = [
+    { value: 6, label: tt("AI components", "Componentes de IA"), note: tt("Streaming, citation, confidence, tool call, agent plan and approval.", "Streaming, citação, certeza, chamada de ferramenta, plano de agente e aprovação.") },
+    { value: 8, label: tt("Base components", "Componentes base"), note: tt("Button, form fields, combobox, dialog, tabs, table, badge and alert, toast.", "Botão, campos de formulário, combobox, diálogo, abas, tabela, selo e alerta, toast.") },
+    { value: 2, label: tt("Themes, both AA", "Temas, os dois AA"), note: tt("Light and dark. Every colour pair is checked for contrast on each build.", "Claro e escuro. Cada par de cores é conferido no contraste a cada build.") },
+    { value: 1, label: tt("MCP server", "Servidor MCP"), note: tt("Coding agents ask it for tokens, props and accessibility rules.", "Agentes de código pedem a ele tokens, props e regras de acessibilidade.") },
+  ];
+
+  const inputs = [
+    { icon: ICON.swatch, label: tt("OKLCH tokens", "Tokens em OKLCH") },
+    { icon: ICON.blocks, label: tt("React components", "Componentes React") },
+    { icon: ICON.access, label: tt("Accessibility rules", "Regras de acessibilidade") },
+  ];
+  const outputs = [
+    { icon: ICON.code, label: "CSS · TS · Tailwind" },
+    { icon: ICON.frame, label: tt("Figma library", "Biblioteca no Figma") },
+    { icon: ICON.agent, label: tt("Coding agent (MCP)", "Agente de código (MCP)") },
+  ];
+  const chips = "StreamingResponse · Citation · ConfidenceIndicator · ToolCallCard · AgentPlan · ApprovalCard · Button · Dialog · Tabs · Toast · OKLCH · W3C DTCG · AA · MCP · Lint".split(" · ");
 
   return (
     <div className="landing">
@@ -175,51 +331,91 @@ export function Landing() {
         </div>
       </header>
 
-      <main>
-        <section className="landing-hero" aria-labelledby="landing-title">
-          <div className="landing-hero__media" aria-hidden="true">
-            <picture data-hero-bg>
-              <source media="(max-width: 39.99rem)" srcSet="/img/photo-f88899901-780x975.webp" />
-              <img
-                src="/img/photo-f88899901.webp"
-                srcSet="/img/photo-f88899901-500.webp 500w, /img/photo-f88899901-960.webp 960w, /img/photo-f88899901-1280.webp 1280w, /img/photo-f88899901.webp 1920w"
-                sizes="100vw"
-                width={1920}
-                height={1280}
-                alt=""
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+      <main className={`${kit.page} landing-kit`}>
+        <section className={kit.hero} aria-labelledby="landing-title" data-hero>
+          <div className={kit.mesh} aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
-          <div className="landing-wrap landing-hero__copy">
-            <p className="landing-eyebrow" data-enter>
-              {tt("React · tokens in OKLCH · MCP", "React · tokens em OKLCH · MCP")}
+          <div className={kit.dots} aria-hidden="true" />
+          <div className={kit.ripples} aria-hidden="true" data-ripples />
+
+          <ul className={kit.floaters} aria-hidden="true">
+            {floaters.map((f, i) => (
+              <li
+                key={i}
+                className={`${kit.floater} ${f.far ? kit.far : ""}`}
+                style={{ "--x": f.x, "--y": f.y, "--w": f.w, "--bob": f.bob } as CSSProperties}
+                data-float
+                data-depth={f.depth}
+                data-wide={f.wide ? "" : undefined}
+              >
+                <div>
+                  <div className={kit.fcard}>{f.card}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className={`${kit.wrap} ${kit.heroCopy}`}>
+            <p className={kit.chip} data-enter>
+              {tt("AA contrast checked on every build", "Contraste AA conferido em todo build")}
             </p>
-            <h1 id="landing-title" className="landing-headline" data-enter>
+            <h1 id="landing-title" className={kit.title} data-split>
               {lang === "en" ? (
-                <>A design system for {serif("AI interfaces")}</>
+                <>
+                  A design system for <em className={kit.accent}>AI interfaces</em>
+                </>
               ) : (
-                <>Design system para {serif("interfaces com IA")}</>
+                <>
+                  Design system para <em className={kit.accent}>interfaces com IA</em>
+                </>
               )}
             </h1>
-            <p className="landing-lead" data-enter>
+            <p className={kit.swapLine} data-enter>
+              <span aria-hidden="true">{tt("Ready pieces for", "Peças prontas para")}</span>
+              <span className={kit.swap} aria-hidden="true" data-swap>
+                <span>streaming</span>
+                <span>{tt("citations", "citações")}</span>
+                <span>{tt("approvals", "aprovações")}</span>
+                <span>{tt("agent plans", "planos de agente")}</span>
+              </span>
+              <span className={kit.srOnly}>
+                {tt("Ready pieces for streaming, citations, approvals and agent plans.", "Peças prontas para streaming, citações, aprovações e planos de agente.")}
+              </span>
+            </p>
+            <p className={kit.lead} data-enter>
               {tt(
                 "React components for what only AI products have: streaming text, citations, confidence, tool calls, agent plans and approvals. Accessible from the start, and ready for coding agents to use.",
                 "Componentes React para o que só produto com IA tem: texto em streaming, citações, grau de certeza, chamadas de ferramenta, planos de agente e aprovações. Acessíveis desde o começo, e prontos para agentes de código usarem.",
               )}
             </p>
-            <div className="landing-cta-row" data-enter>
-              <a className="landing-cta" href={DEMO}>
+            <div className={kit.ctaRow} data-enter>
+              <a className={kit.cta} href={DEMO}>
                 {tt("Try the demo", "Testar a demo")}
               </a>
-              <button type="button" className="landing-ghost" onClick={toSteps}>
+              <button type="button" className={kit.ghost} onClick={toSteps}>
                 {tt("See how it works", "Ver como funciona")}
               </button>
             </div>
           </div>
-          <div className="landing-wrap landing-hero__frame" data-rise>
-            <div data-enter>
+
+          <div className={kit.device} data-rise>
+            <div className={kit.prompt} aria-hidden="true">
+              <span className={kit.promptText} data-type data-type-class={kit.typed}>
+                {tt("Build the approval screen with S-System", "Monte a tela de aprovação com o S-System")}
+              </span>
+              <span className={kit.promptGo}>↑</span>
+            </div>
+            <div
+              className={kit.screen}
+              role="img"
+              aria-label={tt(
+                "S-System components: an agent plan with four steps and a card asking to approve a counter-offer.",
+                "Componentes do S-System: um plano de agente em quatro passos e um cartão pedindo aprovação de uma contraproposta.",
+              )}
+            >
               <Picture className="landing-frame">
                 <AgentPlan
                   title={tt("Buying office supplies", "Comprando material de escritório")}
@@ -244,30 +440,57 @@ export function Landing() {
           </div>
         </section>
 
-        <section id="how" className="landing-how" aria-labelledby="landing-how-title" data-steps>
-          <div className="landing-wrap">
-            <div className="landing-how__head">
-              <p className="landing-kicker">{tt("Step by step", "Passo a passo")}</p>
-              <h2 id="landing-how-title" className="landing-title">
-                {lang === "en" ? <>How it works, {serif("in three steps")}</> : <>Como funciona, {serif("em três passos")}</>}
+        <section className={kit.portal} aria-labelledby="landing-problem-title" data-portal>
+          <div className={kit.rings} aria-hidden="true" data-rings>
+            {Array.from({ length: 7 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </div>
+          <div className={`${kit.wrap} ${kit.portalInner}`} data-portal-inner>
+            <p className={kit.label}>
+              <b>[01]</b> {tt("The problem", "O problema")}
+            </p>
+            <h2 id="landing-problem-title" className={kit.statement} data-reveal>
+              {tt(
+                "An AI screen has states a button and a field never had: an answer still arriving, how sure it is, a tool running and an action waiting for you.",
+                "Uma tela com IA tem estados que botão e campo nunca tiveram: a resposta ainda chegando, o quanto ela tem certeza, uma ferramenta rodando e uma ação esperando você.",
+              )}
+            </h2>
+          </div>
+        </section>
+
+        <section id="how" className={kit.how} aria-labelledby="landing-how-title" data-steps>
+          <div className={kit.wrap}>
+            <div className={kit.head}>
+              <p className={kit.label}>
+                <b>[02]</b> {tt("Step by step", "Passo a passo")}
+              </p>
+              <h2 id="landing-how-title" className={kit.sectionTitle}>
+                {lang === "en" ? (
+                  <>
+                    How it works, <em className={kit.accent}>in three steps</em>
+                  </>
+                ) : (
+                  <>
+                    Como funciona, <em className={kit.accent}>em três passos</em>
+                  </>
+                )}
               </h2>
-              {/* Desktop with motion only: a quiet sign that the steps move with the scroll. */}
-              <span className="landing-scroll-cue" data-scroll-hint aria-hidden="true" />
             </div>
-            <div className="landing-steps">
-              <span className="landing-progress" aria-hidden="true">
-                <span data-step-progress />
-              </span>
+            <div className={kit.howGrid}>
               {steps.map((s, i) => (
-                <div key={s.title} className="landing-step" data-step>
-                  <div className="landing-step__text">
-                    <span className="landing-step__number" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
+                <div key={s.title} className={kit.step} data-step>
+                  <div className={kit.stepText}>
+                    <span className={kit.stepNo} aria-hidden="true">
+                      [{String(i + 1).padStart(2, "0")}]
                     </span>
-                    <h3 className="landing-step__title">{s.title}</h3>
+                    <h3 className={kit.stepTitle}>{s.title}</h3>
                     <p>{s.text}</p>
                   </div>
-                  <div className="landing-panel" data-step-panel aria-hidden="true">
+                  <div className={kit.stage} data-step-panel aria-hidden="true">
+                    <span className={kit.corners}>
+                      <span />
+                    </span>
                     {s.panel}
                   </div>
                 </div>
@@ -276,80 +499,161 @@ export function Landing() {
           </div>
         </section>
 
-        <section className="landing-facts" aria-labelledby="landing-facts-title">
-          <div className="landing-wrap">
-            <div className="landing-facts__head">
-              <p className="landing-kicker">{tt("What is inside", "O que vem dentro")}</p>
-              <h2 id="landing-facts-title" className="landing-title">
-                {lang === "en" ? <>Checked {serif("on every build")}</> : <>Conferido {serif("em todo build")}</>}
+        <section className={kit.flow} aria-labelledby="landing-flow-title">
+          <div className={kit.wrap}>
+            <div className={kit.head}>
+              <p className={kit.label}>
+                <b>[03]</b> {tt("Inside", "Por dentro")}
+              </p>
+              <h2 id="landing-flow-title" className={kit.sectionTitle}>
+                {tt("From the", "Do")} <span className={kit.ichip}>{ICON.swatch}</span> token {tt("to the", "ao")}{" "}
+                <span className={kit.ichip}>{ICON.agent}</span> {tt("agent's code", "código do agente")}
               </h2>
-              <p className="landing-facts__lead">
-                {tt("AA contrast checked on every build, in both themes.", "Contraste AA conferido em todo build, nos dois temas.")}
+              <p className={kit.sectionLead}>
+                {tt(
+                  "One source feeds the CSS, the Figma library and the coding agent, so the screen in the design file, the one in the browser and the one an agent writes all match.",
+                  "Uma fonte só alimenta o CSS, a biblioteca no Figma e o agente de código. Assim a tela do arquivo de design, a do navegador e a que um agente escreve batem.",
+                )}
               </p>
             </div>
-            <ul className="landing-stats">
-              {facts.map((f) => (
-                <li key={f.label} className="landing-stat">
-                  <span className="landing-stat__value" aria-hidden="true" data-count={f.value}>
-                    {f.value}
-                  </span>
-                  <span className="landing-stat__label">
-                    <span className="landing-sr">{f.value} </span>
-                    {f.label}
-                  </span>
-                </li>
+            <div className={kit.diagram} aria-hidden="true">
+              <ul className={kit.nodes}>
+                {inputs.map((n) => (
+                  <li key={n.label} className={kit.node}>
+                    {n.icon}
+                    {n.label}
+                  </li>
+                ))}
+              </ul>
+              <span className={kit.vwire} />
+              <svg className={kit.wires} viewBox="0 0 100 100" preserveAspectRatio="none">
+                {wires(inputs.length, false).map((d) => (
+                  <g key={d}>
+                    <path className={kit.wireBase} d={d} pathLength={100} vectorEffect="non-scaling-stroke" data-wire />
+                    <path className={kit.wirePulse} d={d} pathLength={100} vectorEffect="non-scaling-stroke" />
+                  </g>
+                ))}
+              </svg>
+              <div className={kit.hub}>
+                <span className={kit.hubMark}>{ICON.mark}</span>
+                S-System
+              </div>
+              <svg className={kit.wires} viewBox="0 0 100 100" preserveAspectRatio="none">
+                {wires(outputs.length, true).map((d) => (
+                  <g key={d}>
+                    <path className={kit.wireBase} d={d} pathLength={100} vectorEffect="non-scaling-stroke" data-wire />
+                    <path className={kit.wirePulse} d={d} pathLength={100} vectorEffect="non-scaling-stroke" />
+                  </g>
+                ))}
+              </svg>
+              <span className={kit.vwire} />
+              <ul className={kit.nodes}>
+                {outputs.map((n) => (
+                  <li key={n.label} className={kit.node}>
+                    {n.icon}
+                    {n.label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className={kit.marquee} aria-hidden="true">
+            <div className={kit.marqueeTrack}>
+              {[...chips, ...chips].map((c, i) => (
+                <span key={i} className={kit.node}>
+                  {c}
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        <section className="landing-close" aria-labelledby="landing-close-title">
-          <div className="landing-close__media" data-expand aria-hidden="true">
-            <img
-              src="/img/photo-f513043.webp"
-              srcSet="/img/photo-f513043-500.webp 500w, /img/photo-f513043-960.webp 960w, /img/photo-f513043.webp 1280w"
-              sizes="100vw"
-              width={1280}
-              height={880}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
+        <section className={kit.numbers} aria-labelledby="landing-facts-title">
+          <div className={kit.wrap}>
+            <div className={kit.head}>
+              <p className={kit.label}>
+                <b>[04]</b> {tt("What is inside", "O que vem dentro")}
+              </p>
+              <h2 id="landing-facts-title" className={kit.sectionTitle}>
+                {lang === "en" ? (
+                  <>
+                    Checked <em className={kit.accent}>on every build</em>
+                  </>
+                ) : (
+                  <>
+                    Conferido <em className={kit.accent}>em todo build</em>
+                  </>
+                )}
+              </h2>
+              <p className={kit.sectionLead}>
+                {tt(
+                  "Each component is tested with a screen reader in mind: what it announces, when, and how many times.",
+                  "Cada componente é testado pensando no leitor de tela: o que ele anuncia, quando e quantas vezes.",
+                )}
+              </p>
+            </div>
+            <ol className={kit.rail} data-rail>
+              <li className={kit.railLine} aria-hidden="true">
+                <span className={kit.railMark} data-rail-mark />
+              </li>
+              {figures.map((f) => (
+                <li key={f.label} className={kit.figure}>
+                  <span className={kit.srOnly}>{f.value}</span>
+                  <span className={kit.figureValue} aria-hidden="true" data-count={f.value}>
+                    {f.value}
+                  </span>
+                  <span className={kit.figureLabel}>{f.label}</span>
+                  <span className={kit.figureNote}>{f.note}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="landing-close__card">
-            <h2 id="landing-close-title" className="landing-close__title">
-              {tt("See every component working", "Veja cada componente funcionando")}
-            </h2>
-            <p className="landing-close__text">
-              {tt(
-                "Every page of the docs has live examples you can click, in English and Portuguese, in both themes.",
-                "Cada página da documentação tem exemplos ao vivo para clicar, em português e inglês, nos dois temas.",
-              )}
-            </p>
-            <div className="landing-cta-row">
-              <a className="landing-cta landing-cta--solid" href={DEMO}>
-                {tt("Try the demo", "Testar a demo")}
-              </a>
-              <a className="landing-link" href={GITHUB}>
-                {tt("See the code on GitHub", "Ver o código no GitHub")}
-              </a>
+        </section>
+
+        <section className={kit.close} aria-labelledby="landing-close-title">
+          <div className={kit.closeStage} data-expand>
+            <div className={kit.mesh} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className={kit.dots} aria-hidden="true" />
+            <div className={kit.closeCard}>
+              <span className={kit.closeMark} aria-hidden="true">
+                <span className={kit.corners}>
+                  <span />
+                </span>
+                {ICON.blocks}
+              </span>
+              <h2 id="landing-close-title" className={kit.closeTitle}>
+                {tt("See every component working", "Veja cada componente funcionando")}
+              </h2>
+              <p className={kit.closeText}>
+                {tt(
+                  "Every page of the docs has live examples you can click, in English and Portuguese, in both themes.",
+                  "Cada página da documentação tem exemplos ao vivo para clicar, em português e inglês, nos dois temas.",
+                )}
+              </p>
+              <div className={kit.ctaRow}>
+                <a className={kit.cta} href={DEMO}>
+                  {tt("Try the demo", "Testar a demo")}
+                </a>
+                <a className={kit.textLink} href={GITHUB}>
+                  {tt("See the code on GitHub", "Ver o código no GitHub")}
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="landing-footer">
-        <div className="landing-wrap landing-footer__row">
-          <span className="landing-footer__brand">S-System</span>
+      <footer className={`${kit.footer} landing-kit`}>
+        <div className={`${kit.wrap} ${kit.footRow}`}>
+          <span className={kit.footBrand}>S-System</span>
+          <span>{tt("Open source, MIT licence.", "Código aberto, licença MIT.")}</span>
           <a href={GITHUB}>{tt("Code on GitHub", "Código no GitHub")}</a>
         </div>
-        <p className="landing-wrap landing-credits">
-          {tt("Photos", "Fotos")}: <a href="https://commons.wikimedia.org/wiki/File:Narvij%C3%A4rvi_ripples.jpg">kallerna</a> (
-          <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>),{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:2006-01-14_Surface_waves.jpg">Roger McLassus</a> (
-          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), Wikimedia Commons
-        </p>
-        <p className="landing-wordmark" data-word="S-System" aria-hidden="true" />
+        <p className={kit.wordmark} data-word="S-System" aria-hidden="true" data-wordmark />
       </footer>
     </div>
   );
