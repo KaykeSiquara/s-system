@@ -9,8 +9,9 @@
   color: var(--ss-text);
 }
 
-/* The kit's colours for S-System: blue accent, teal and cyan beside it. */
-.landing .landing-kit {
+/* The kit's colours for S-System: blue accent, teal and cyan beside it.
+   Doubled to win over the kit's defaults; the docs use them too. */
+.landing-kit.landing-kit {
   --kit-b: #2dd4bf;
   --kit-c: #7dd3fc;
   --kit-glow: #5eead4;

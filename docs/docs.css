@@ -235,3 +235,46 @@ kbd {
   letter-spacing: -0.01em;
 }
 .docs-nav__title { letter-spacing: 0.04em; }
+
+/* The theme switch: a sun and a moon in one pill; the theme on show is filled. */
+.docs-theme {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ss-border);
+  border-radius: 999px;
+  background: var(--ss-surface);
+}
+.docs-theme button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ss-text-muted);
+  cursor: pointer;
+  transition: background-color var(--ss-motion-duration-fast) var(--ss-motion-easing-standard), color var(--ss-motion-duration-fast) var(--ss-motion-easing-standard);
+}
+.docs-theme button:hover { color: var(--ss-text); }
+.docs-theme button[aria-pressed="true"] { background: var(--ss-accent); color: var(--ss-on-accent); }
+.docs-theme button:focus-visible { outline: 2px solid var(--ss-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .docs-theme button { transition: none; }
+}
+
+/* The landing kit on the docs: the field of colour behind the top, a glass
+   bar, the group as a mono label over the title, rounder example frames and
+   the dark footer with the name set large. */
+.docs-header {
+  background: color-mix(in oklab, var(--ss-surface) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+.docs-label { margin-block-end: var(--ss-space-2); }
+.docs-main > h1 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); letter-spacing: -0.03em; }
+.docs-example {
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 48px -32px rgb(8 20 48 / 0.45);
+}

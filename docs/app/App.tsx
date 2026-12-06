@@ -3,6 +3,8 @@ import { ToastProvider } from "../../src";
 import { pages, findPage, type Group } from "../pages/registry";
 import { ComponentPage } from "./blocks";
 import { LangProvider, ui, useLang, type Lang, type L } from "./i18n";
+import { ThemeSwitch } from "./ThemeSwitch";
+import kit from "./kit.module.css";
 import { Landing } from "./Landing";
 import { LanguageChoice } from "./LanguageChoice";
 import { href, useSlug } from "./router";
@@ -79,14 +81,6 @@ function OnThisPage({ sections }: { sections: readonly Section[] }) {
   );
 }
 
-function MoonIcon() {
-  return (
-    <svg className="docs-tool__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-    </svg>
-  );
-}
-
 function MenuIcon({ open }: { open: boolean }) {
   return (
     <svg className="docs-tool__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -128,7 +122,15 @@ function Shell() {
   const other: Lang = lang === "en" ? "pt" : "en";
 
   return (
-    <div className="docs">
+    <div className={`docs landing-kit ${kit.shell}`}>
+      <div className={kit.backdrop} aria-hidden="true">
+        <div className={kit.mesh}>
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className={kit.dots} />
+      </div>
       <a className="docs-skip" href="#content" onClick={(e) => { e.preventDefault(); headingRef.current?.focus(); }}>
         {t(ui.skip)}
       </a>
@@ -141,10 +143,7 @@ function Shell() {
           <button type="button" className="docs-tool" lang={other === "pt" ? "pt-BR" : "en"} onClick={() => setLang(other)}>
             {t(ui.otherLang)}
           </button>
-          <button type="button" className="docs-tool docs-tool--icon" aria-pressed={dark} onClick={() => setDark(!dark)}>
-            <MoonIcon />
-            <span className="docs-tool__label">{t(ui.darkTheme)}</span>
-          </button>
+          <ThemeSwitch dark={dark} onChange={setDark} />
           <button
             ref={menuButtonRef}
             type="button"
@@ -192,6 +191,11 @@ function Shell() {
         </nav>
 
         <main id="content" className="docs-main" ref={mainRef}>
+          {page && (
+            <p className={`${kit.label} docs-label`}>
+              <b>[{String(GROUPS.findIndex((g) => g.id === page.group) + 1).padStart(2, "0")}]</b> {t(GROUPS.find((g) => g.id === page.group)?.title ?? { en: "", pt: "" })}
+            </p>
+          )}
           <h1 ref={headingRef} tabIndex={-1}>
             {title}
           </h1>
@@ -208,6 +212,14 @@ function Shell() {
 
         <OnThisPage sections={sections} />
       </div>
+      <footer className={`${kit.footer} landing-kit`}>
+        <div className={`${kit.wrap} ${kit.footRow}`}>
+          <span className={kit.footBrand}>S-System</span>
+          <span>{t({ en: "Open source, MIT licence.", pt: "Código aberto, licença MIT." })}</span>
+          <a href="https://github.com/KaykeSiquara/s-system">{t({ en: "Code on GitHub", pt: "Código no GitHub" })}</a>
+        </div>
+        <p className={kit.wordmark} data-word="S-System" aria-hidden="true" />
+      </footer>
     </div>
   );
 }

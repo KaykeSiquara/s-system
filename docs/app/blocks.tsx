@@ -41,7 +41,7 @@ export function Example({ title, file }: ExampleMeta) {
 export function PropsTable({ props }: { props: readonly PropMeta[] }) {
   const { t } = useLang();
   return (
-    <div className="docs-scroll" tabIndex={0} role="region" aria-label={t(ui.props)}>
+    <div className="docs-scroll" tabIndex={0} role="region" aria-label={t({ en: "Properties table", pt: "Tabela de propriedades" })}>
       <table className="docs-table">
         <thead>
           <tr>

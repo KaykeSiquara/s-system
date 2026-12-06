@@ -58,7 +58,6 @@ export const ui = {
   navLabel: { en: "Documentation", pt: "Documentação" },
   menu: { en: "Menu", pt: "Menu" },
   onThisPage: { en: "On this page", pt: "Nesta página" },
-  darkTheme: { en: "Dark theme", pt: "Tema escuro" },
   otherLang: { en: "Português", pt: "English" },
   groupFoundations: { en: "Foundations", pt: "Fundamentos" },
   groupAi: { en: "AI components", pt: "Componentes de IA" },

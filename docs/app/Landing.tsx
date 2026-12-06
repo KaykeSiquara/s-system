@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { AgentPlan, ApprovalCard, Badge, ConfidenceIndicator, ToolCallCard, type PlanStep } from "../../src";
 import { useLang, type L } from "./i18n";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { LandingMotion } from "./LandingMotion";
 import { href } from "./router";
 import { useTheme } from "./theme";
@@ -22,14 +23,6 @@ function Picture({ children, className }: { children: ReactNode; className?: str
     <div className={className} aria-hidden="true" inert>
       {children}
     </div>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg className="docs-tool__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
-    </svg>
   );
 }
 
@@ -323,10 +316,7 @@ export function Landing() {
             <button type="button" className="docs-tool" lang={other === "pt" ? "pt-BR" : "en"} onClick={() => setLang(other)}>
               {other === "pt" ? "Português" : "English"}
             </button>
-            <button type="button" className="docs-tool docs-tool--icon" aria-pressed={dark} onClick={() => setDark(!dark)}>
-              <MoonIcon />
-              <span className="docs-tool__label">{tt("Dark theme", "Tema escuro")}</span>
-            </button>
+            <ThemeSwitch dark={dark} onChange={setDark} />
           </div>
         </div>
       </header>
