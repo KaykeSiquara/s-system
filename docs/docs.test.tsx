@@ -173,3 +173,23 @@ describe("landing", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("A design system for AI interfaces");
   });
 });
+
+describe("the language choice", () => {
+  it("comes first on a first visit, then opens the page asked for in that language and remembers it", async () => {
+    window.location.hash = href("introduction");
+    const { container, unmount } = render(<App />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Choose your language");
+    const result = await axe.run(container, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      rules: { "color-contrast": { enabled: false } },
+    });
+    expect(result.violations).toEqual([]);
+    await userEvent.click(screen.getByRole("button", { name: /Português \(Brasil\)/ }));
+    expect(window.localStorage.getItem("ss-docs-lang")).toBe("pt");
+    expect(document.documentElement.lang).toBe("pt-BR");
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveTextContent("Choose your language");
+    unmount();
+    render(<App />);
+    expect(screen.queryByText("Choose your language")).toBeNull();
+  });
+});

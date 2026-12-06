@@ -4,6 +4,7 @@ import { pages, findPage, type Group } from "../pages/registry";
 import { ComponentPage } from "./blocks";
 import { LangProvider, ui, useLang, type Lang, type L } from "./i18n";
 import { Landing } from "./Landing";
+import { LanguageChoice } from "./LanguageChoice";
 import { href, useSlug } from "./router";
 import { useTheme } from "./theme";
 
@@ -214,6 +215,8 @@ function Shell() {
 /** The empty route is the landing; every other one is a docs page. */
 function Root() {
   const slug = useSlug();
+  const { chosen } = useLang();
+  if (!chosen) return <LanguageChoice />;
   return slug === "" ? <Landing /> : <LocalizedToasts />;
 }
 

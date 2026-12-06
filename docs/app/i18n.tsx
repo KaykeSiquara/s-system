@@ -9,16 +9,22 @@ export type { L };
 
 const STORAGE_KEY = "ss-docs-lang";
 
+function savedLang(): Lang | null {
+  if (typeof window === "undefined") return null;
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  return saved === "en" || saved === "pt" ? saved : null;
+}
+
 function initialLang(): Lang {
   if (typeof window === "undefined") return "en";
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === "en" || saved === "pt") return saved;
-  return window.navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en";
+  return savedLang() ?? (window.navigator.language.toLowerCase().startsWith("pt") ? "pt" : "en");
 }
 
 interface LangContextValue {
   readonly lang: Lang;
   readonly setLang: (lang: Lang) => void;
+  /** Whether the person has picked a language yet; until then the site asks first. */
+  readonly chosen: boolean;
   readonly t: (text: L) => string;
 }
 
@@ -26,15 +32,17 @@ const LangContext = createContext<LangContextValue | null>(null);
 
 export function LangProvider({ children, initial }: { children: ReactNode; initial?: Lang }) {
   const [lang, setLangState] = useState<Lang>(() => initial ?? initialLang());
+  const [chosen, setChosen] = useState(() => initial !== undefined || savedLang() !== null);
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
+    setChosen(true);
     window.localStorage.setItem(STORAGE_KEY, next);
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   }, [lang]);
   const t = useCallback((text: L) => text[lang], [lang]);
-  return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
+  return <LangContext.Provider value={{ lang, setLang, chosen, t }}>{children}</LangContext.Provider>;
 }
 
 export function useLang(): LangContextValue {
