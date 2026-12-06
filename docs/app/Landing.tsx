@@ -142,11 +142,18 @@ export function Landing() {
     },
   ];
 
+  const facts = [
+    { value: 6, label: tt("AI components", "componentes de IA") },
+    { value: 8, label: tt("base components", "componentes base") },
+    { value: 1, label: tt("MCP server for coding agents", "servidor MCP para agentes de código") },
+  ];
+  const serif = (text: string) => <em className="landing-serif">{text}</em>;
+
   return (
     <div className="landing">
       <LandingMotion />
       <header className="landing-top">
-        <div className="landing-wrap landing-top__wrap">
+        <div className="landing-top__wrap">
           <a className="docs-brand" href={href("")}>
             S-System
           </a>
@@ -170,32 +177,48 @@ export function Landing() {
 
       <main>
         <section className="landing-hero" aria-labelledby="landing-title">
-          <div className="landing-wrap landing-hero__wrap">
-            <div className="landing-hero__copy">
-              <h1 id="landing-title" className="landing-headline" data-enter>
-                {tt("A design system for AI interfaces", "Design system para interfaces com IA")}
-              </h1>
-              <p className="landing-lead" data-enter>
-                {tt(
-                  "React components for what only AI products have: streaming text, citations, confidence, tool calls, agent plans and approvals. Accessible from the start, and ready for coding agents to use.",
-                  "Componentes React para o que só produto com IA tem: texto em streaming, citações, grau de certeza, chamadas de ferramenta, planos de agente e aprovações. Acessíveis desde o começo, e prontos para agentes de código usarem.",
-                )}
-              </p>
-              <div className="landing-cta-row" data-enter>
-                <a className="landing-cta" href={DEMO}>
-                  {tt("Try the demo", "Testar a demo")}
-                </a>
-                <button type="button" className="landing-link" onClick={toSteps}>
-                  {tt("See how it works", "Ver como funciona")}
-                </button>
-              </div>
-              <p className="landing-fact" data-enter>
-                {tt(
-                  "6 AI components, 8 base components and an MCP server. AA contrast checked on every build, in both themes.",
-                  "6 componentes de IA, 8 componentes base e um servidor MCP. Contraste AA conferido em todo build, nos dois temas.",
-                )}
-              </p>
+          <div className="landing-hero__media" aria-hidden="true">
+            <picture data-hero-bg>
+              <source media="(max-width: 39.99rem)" srcSet="/img/photo-f88899901-780x975.webp" />
+              <img
+                src="/img/photo-f88899901.webp"
+                srcSet="/img/photo-f88899901-500.webp 500w, /img/photo-f88899901-960.webp 960w, /img/photo-f88899901-1280.webp 1280w, /img/photo-f88899901.webp 1920w"
+                sizes="100vw"
+                width={1920}
+                height={1280}
+                alt=""
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <div className="landing-wrap landing-hero__copy">
+            <p className="landing-eyebrow" data-enter>
+              {tt("React · tokens in OKLCH · MCP", "React · tokens em OKLCH · MCP")}
+            </p>
+            <h1 id="landing-title" className="landing-headline" data-enter>
+              {lang === "en" ? (
+                <>A design system for {serif("AI interfaces")}</>
+              ) : (
+                <>Design system para {serif("interfaces com IA")}</>
+              )}
+            </h1>
+            <p className="landing-lead" data-enter>
+              {tt(
+                "React components for what only AI products have: streaming text, citations, confidence, tool calls, agent plans and approvals. Accessible from the start, and ready for coding agents to use.",
+                "Componentes React para o que só produto com IA tem: texto em streaming, citações, grau de certeza, chamadas de ferramenta, planos de agente e aprovações. Acessíveis desde o começo, e prontos para agentes de código usarem.",
+              )}
+            </p>
+            <div className="landing-cta-row" data-enter>
+              <a className="landing-cta" href={DEMO}>
+                {tt("Try the demo", "Testar a demo")}
+              </a>
+              <button type="button" className="landing-ghost" onClick={toSteps}>
+                {tt("See how it works", "Ver como funciona")}
+              </button>
             </div>
+          </div>
+          <div className="landing-wrap landing-hero__frame" data-rise>
             <div data-enter>
               <Picture className="landing-frame">
                 <AgentPlan
@@ -224,8 +247,9 @@ export function Landing() {
         <section id="how" className="landing-how" aria-labelledby="landing-how-title" data-steps>
           <div className="landing-wrap">
             <div className="landing-how__head">
+              <p className="landing-kicker">{tt("Step by step", "Passo a passo")}</p>
               <h2 id="landing-how-title" className="landing-title">
-                {tt("How it works, in three steps", "Como funciona, em três passos")}
+                {lang === "en" ? <>How it works, {serif("in three steps")}</> : <>Como funciona, {serif("em três passos")}</>}
               </h2>
               {/* Desktop with motion only: a quiet sign that the steps move with the scroll. */}
               <span className="landing-scroll-cue" data-scroll-hint aria-hidden="true" />
@@ -238,7 +262,7 @@ export function Landing() {
                 <div key={s.title} className="landing-step" data-step>
                   <div className="landing-step__text">
                     <span className="landing-step__number" aria-hidden="true">
-                      {i + 1}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="landing-step__title">{s.title}</h3>
                     <p>{s.text}</p>
@@ -252,8 +276,47 @@ export function Landing() {
           </div>
         </section>
 
+        <section className="landing-facts" aria-labelledby="landing-facts-title">
+          <div className="landing-wrap">
+            <div className="landing-facts__head">
+              <p className="landing-kicker">{tt("What is inside", "O que vem dentro")}</p>
+              <h2 id="landing-facts-title" className="landing-title">
+                {lang === "en" ? <>Checked {serif("on every build")}</> : <>Conferido {serif("em todo build")}</>}
+              </h2>
+              <p className="landing-facts__lead">
+                {tt("AA contrast checked on every build, in both themes.", "Contraste AA conferido em todo build, nos dois temas.")}
+              </p>
+            </div>
+            <ul className="landing-stats">
+              {facts.map((f) => (
+                <li key={f.label} className="landing-stat">
+                  <span className="landing-stat__value" aria-hidden="true" data-count={f.value}>
+                    {f.value}
+                  </span>
+                  <span className="landing-stat__label">
+                    <span className="landing-sr">{f.value} </span>
+                    {f.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="landing-close" aria-labelledby="landing-close-title">
-          <div className="landing-wrap landing-close__wrap">
+          <div className="landing-close__media" data-expand aria-hidden="true">
+            <img
+              src="/img/photo-f513043.webp"
+              srcSet="/img/photo-f513043-500.webp 500w, /img/photo-f513043-960.webp 960w, /img/photo-f513043.webp 1280w"
+              sizes="100vw"
+              width={1280}
+              height={880}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="landing-close__card">
             <h2 id="landing-close-title" className="landing-close__title">
               {tt("See every component working", "Veja cada componente funcionando")}
             </h2>
@@ -264,7 +327,7 @@ export function Landing() {
               )}
             </p>
             <div className="landing-cta-row">
-              <a className="landing-cta landing-cta--inverse" href={DEMO}>
+              <a className="landing-cta landing-cta--solid" href={DEMO}>
                 {tt("Try the demo", "Testar a demo")}
               </a>
               <a className="landing-link" href={GITHUB}>
@@ -274,6 +337,20 @@ export function Landing() {
           </div>
         </section>
       </main>
+
+      <footer className="landing-footer">
+        <div className="landing-wrap landing-footer__row">
+          <span className="landing-footer__brand">S-System</span>
+          <a href={GITHUB}>{tt("Code on GitHub", "Código no GitHub")}</a>
+        </div>
+        <p className="landing-wrap landing-credits">
+          {tt("Photos", "Fotos")}: <a href="https://commons.wikimedia.org/wiki/File:Narvij%C3%A4rvi_ripples.jpg">kallerna</a> (
+          <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>),{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:2006-01-14_Surface_waves.jpg">Roger McLassus</a> (
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), Wikimedia Commons
+        </p>
+        <p className="landing-wordmark" data-word="S-System" aria-hidden="true" />
+      </footer>
     </div>
   );
 }

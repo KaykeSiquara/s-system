@@ -40,6 +40,10 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 700
     letterSpacing: "0.06em"
+  accent:
+    fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
+    fontStyle: italic
+    fontWeight: 400
 rounded:
   sm: "0.25rem"
   md: "0.5rem"
@@ -84,7 +88,7 @@ components:
 <!-- impeccable:design-map -->
 Name: S-System
 Colors: primary: action-blue oklch(0.490 0.165 262); secondary: model-violet oklch(0.500 0.160 300); neutral: cool-paper oklch(0.975 0.004 250)
-Fonts: JetBrains Mono (headline, title); IBM Plex Sans (body, label)
+Fonts: JetBrains Mono (headline, title); IBM Plex Sans (body, label); Instrument Serif italic (accent: one phrase of a landing heading)
 Spacing: 1 0.25rem, 2 0.5rem, 3 0.75rem, 4 1rem, 5 1.5rem, 6 2rem, 7 3rem
 Radius: sm 0.25rem, md 0.5rem, lg 0.75rem, full 999px
 North Star: "The Lab Notebook" (O Caderno de Laboratório)
